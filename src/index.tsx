@@ -11,6 +11,11 @@ const app = new Hono<{ Bindings: Bindings }>()
 app.use('/static/*', serveStatic({ root: './' }))
 app.use('/api/*', cors())
 
+// Favicon inline
+const FAVICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#080808"/><text x="50%" y="54%" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#c4973f" text-anchor="middle" dominant-baseline="middle" letter-spacing="1">LM</text></svg>'
+app.get('/favicon.svg', (c) => c.body(FAVICON_SVG, 200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=86400' }))
+app.get('/favicon.ico', (c) => c.redirect('/favicon.svg', 301))
+
 // ============================================
 // API — CONTACTO
 // ============================================
@@ -282,6 +287,7 @@ function homePage() {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lusamade · Carpintaria por Medida & Interiores</title>
   <meta name="description" content="Carpintaria por medida com foco no detalhe e qualidade. Cozinhas, roupeiros e interiores personalizados em todo Portugal.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1382,190 +1388,388 @@ function adminPage() {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin · Lusamade</title>
+  <title>Painel Admin · Lusamade</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
-  <script>tailwind.config={theme:{extend:{colors:{'gold':'#b8965a','gold-light':'#d4b07a','dark':'#0a0a0a','charcoal':'#1a1a1a','panel':'#111111','border':'#2d2d2d','muted':'#888'}}}}</script>
+  <script>tailwind.config={theme:{extend:{colors:{'gold':'#c4973f','gold-l':'#d9b46a','bg':'#080808','panel':'#0f0f0f','card':'#141414','border':'#232323','muted':'#6b6560','text':'#e8e3da'}}}}</script>
   <style>
-    body { font-family: 'Inter', sans-serif; background: #0d0d0d; color: #e5e5e5; }
-    .sidebar { background: #111; border-right: 1px solid #2d2d2d; min-height: 100vh; width: 240px; flex-shrink: 0; }
-    .nav-item { padding: 10px 16px; border-radius: 6px; cursor: pointer; transition: all 0.2s; display:flex; align-items:center; gap:10px; font-size:14px; color:#888; }
-    .nav-item:hover { background: #1a1a1a; color: #e5e5e5; }
-    .nav-item.active { background: rgba(184,150,90,0.15); color: #b8965a; }
-    .nav-item .icon { width:18px; text-align:center; }
-    .card { background: #1a1a1a; border: 1px solid #2d2d2d; border-radius: 8px; }
-    .input { background: #111; border: 1px solid #2d2d2d; color: #e5e5e5; border-radius:6px; padding: 8px 12px; width:100%; font-size:14px; transition: border-color 0.2s; }
-    .input:focus { outline:none; border-color: #b8965a; }
-    .input::placeholder { color: #555; }
-    .btn-gold { background: #b8965a; color: #000; border-radius:6px; padding: 8px 16px; font-size:13px; font-weight:600; cursor:pointer; transition:all 0.2s; border:none; }
-    .btn-gold:hover { background: #d4b07a; }
-    .btn-outline { background:transparent; border: 1px solid #b8965a; color:#b8965a; border-radius:6px; padding:7px 14px; font-size:13px; cursor:pointer; transition:all 0.2s; }
-    .btn-outline:hover { background:#b8965a; color:#000; }
-    .btn-danger { background:transparent; border:1px solid #7f1d1d; color:#f87171; border-radius:6px; padding:6px 12px; font-size:12px; cursor:pointer; transition:all 0.2s; }
-    .btn-danger:hover { background:#7f1d1d; color:#fff; }
-    .btn-sm { padding:5px 10px; font-size:12px; }
-    .badge { display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:500; }
-    .badge-new { background:rgba(184,150,90,0.15); color:#b8965a; }
-    .badge-read { background:#1f2937; color:#6b7280; }
-    .badge-active { background:rgba(34,197,94,0.1); color:#4ade80; }
-    .badge-inactive { background:#1f2937; color:#6b7280; }
-    .section { display:none; }
-    .section.active { display:block; }
-    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:100; align-items:center; justify-content:center; }
-    .modal.open { display:flex; }
-    .modal-box { background:#1a1a1a; border:1px solid #2d2d2d; border-radius:10px; padding:24px; width:100%; max-width:500px; max-height:90vh; overflow-y:auto; }
-    .star { color: #b8965a; }
-    .stat-card { background:#1a1a1a; border:1px solid #2d2d2d; border-radius:8px; padding:20px; }
-    .table-row { border-bottom:1px solid #2d2d2d; transition:background 0.2s; }
-    .table-row:hover { background:#1f1f1f; }
-    .tab-btn { padding:8px 16px; font-size:13px; border-bottom:2px solid transparent; color:#888; cursor:pointer; transition:all 0.2s; }
-    .tab-btn.active { border-bottom-color:#b8965a; color:#b8965a; }
-    select.input option { background:#1a1a1a; }
-    .toast { position:fixed; bottom:24px; right:24px; background:#1a1a1a; border:1px solid #2d2d2d; border-radius:8px; padding:12px 20px; font-size:13px; z-index:200; transition:all 0.3s; transform:translateY(10px); opacity:0; }
-    .toast.show { transform:translateY(0); opacity:1; }
-    .toast.success { border-color:#166534; color:#4ade80; }
-    .toast.error { border-color:#7f1d1d; color:#f87171; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #080808; color: #e8e3da; min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── LAYOUT ── */
+    #loginScreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    #adminPanel { display: none; min-height: 100vh; }
+    #adminPanel.visible { display: flex; }
+
+    /* ── SIDEBAR ── */
+    .sidebar { width: 220px; flex-shrink: 0; background: #0a0a0a; border-right: 1px solid #1e1e1e; display: flex; flex-direction: column; padding: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .sidebar-logo { padding: 24px 20px 20px; border-bottom: 1px solid #1a1a1a; }
+    .sidebar-logo .mark { font-family: 'Playfair Display', serif; font-size: 15px; letter-spacing: 0.18em; color: #e8e3da; }
+    .sidebar-logo .sub { font-size: 10px; color: #c4973f; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 2px; }
+    .sidebar-nav { flex: 1; padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 4px; cursor: pointer; font-size: 13px; color: #6b6560; transition: all 0.2s; border: 1px solid transparent; }
+    .nav-item:hover { color: #e8e3da; background: #141414; }
+    .nav-item.active { color: #c4973f; background: rgba(196,151,63,0.08); border-color: rgba(196,151,63,0.15); }
+    .nav-item .icon { width: 16px; text-align: center; font-size: 12px; flex-shrink: 0; }
+    .nav-item .badge-dot { margin-left: auto; background: #c4973f; color: #000; border-radius: 999px; font-size: 10px; font-weight: 600; padding: 1px 7px; display: none; }
+    .nav-item .badge-dot.show { display: inline-block; }
+    .sidebar-footer { padding: 12px 10px; border-top: 1px solid #1a1a1a; display: flex; flex-direction: column; gap: 2px; }
+
+    /* ── MAIN ── */
+    .main { flex: 1; overflow-y: auto; }
+    .topbar { background: #0a0a0a; border-bottom: 1px solid #1a1a1a; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
+    .topbar-title { font-size: 15px; font-weight: 600; color: #e8e3da; }
+    .topbar-sub { font-size: 12px; color: #6b6560; margin-top: 1px; }
+    .content { padding: 28px; }
+
+    /* ── CARDS ── */
+    .card { background: #0f0f0f; border: 1px solid #1e1e1e; }
+    .stat-card { background: #0f0f0f; border: 1px solid #1e1e1e; padding: 20px 22px; }
+    .stat-num { font-size: 32px; font-weight: 600; color: #c4973f; font-family: 'Playfair Display', serif; line-height: 1; }
+    .stat-label { font-size: 11px; color: #6b6560; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px; }
+    .stat-sub { font-size: 12px; color: #4a4540; margin-top: 6px; }
+
+    /* ── INPUTS ── */
+    .inp { background: #0a0a0a; border: 1px solid #222; color: #e8e3da; padding: 9px 13px; font-family: 'Inter', sans-serif; font-size: 13px; width: 100%; transition: border-color 0.2s; }
+    .inp:focus { outline: none; border-color: rgba(196,151,63,0.5); }
+    .inp::placeholder { color: #3a3530; }
+    .inp-label { font-size: 10px; color: #6b6560; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 6px; display: block; }
+    select.inp option { background: #141414; }
+
+    /* ── BUTTONS ── */
+    .btn-primary { background: #c4973f; color: #000; border: none; padding: 9px 18px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary:hover { background: #d9b46a; }
+    .btn-secondary { background: transparent; border: 1px solid rgba(196,151,63,0.4); color: #c4973f; padding: 8px 16px; font-family: 'Inter', sans-serif; font-size: 12px; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-secondary:hover { background: rgba(196,151,63,0.08); border-color: #c4973f; }
+    .btn-ghost { background: transparent; border: 1px solid #222; color: #6b6560; padding: 7px 14px; font-family: 'Inter', sans-serif; font-size: 12px; cursor: pointer; transition: all 0.2s; }
+    .btn-ghost:hover { color: #e8e3da; border-color: #333; }
+    .btn-danger { background: transparent; border: 1px solid rgba(185,28,28,0.4); color: #ef4444; padding: 7px 12px; font-size: 12px; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 4px; }
+    .btn-danger:hover { background: rgba(185,28,28,0.15); }
+    .btn-sm { padding: 5px 10px !important; font-size: 11px !important; }
+
+    /* ── TABLE ── */
+    .data-table { width: 100%; font-size: 13px; border-collapse: collapse; }
+    .data-table th { text-align: left; padding: 10px 14px; font-size: 10px; font-weight: 500; color: #6b6560; text-transform: uppercase; letter-spacing: 0.12em; border-bottom: 1px solid #1a1a1a; white-space: nowrap; }
+    .data-table td { padding: 12px 14px; border-bottom: 1px solid #141414; vertical-align: middle; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tbody tr:hover td { background: #0d0d0d; }
+
+    /* ── BADGES ── */
+    .badge { display: inline-flex; align-items: center; padding: 2px 9px; font-size: 11px; font-weight: 500; border-radius: 2px; }
+    .badge-new { background: rgba(196,151,63,0.12); color: #c4973f; border: 1px solid rgba(196,151,63,0.2); }
+    .badge-read { background: #141414; color: #4a4540; border: 1px solid #1e1e1e; }
+    .badge-on { background: rgba(34,197,94,0.08); color: #4ade80; border: 1px solid rgba(34,197,94,0.15); }
+    .badge-off { background: #141414; color: #4a4540; border: 1px solid #1e1e1e; }
+    .badge-star { background: rgba(196,151,63,0.08); color: #c4973f; border: 1px solid rgba(196,151,63,0.15); }
+
+    /* ── TABS ── */
+    .tabs { display: flex; gap: 0; border-bottom: 1px solid #1a1a1a; margin-bottom: 20px; }
+    .tab-btn { padding: 9px 18px; font-size: 13px; color: #6b6560; cursor: pointer; border-bottom: 2px solid transparent; background: none; border-top: none; border-left: none; border-right: none; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+    .tab-btn:hover { color: #e8e3da; }
+    .tab-btn.active { color: #c4973f; border-bottom-color: #c4973f; }
+
+    /* ── MODAL ── */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 40px 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #0f0f0f; border: 1px solid #252525; padding: 28px; width: 100%; max-width: 520px; margin: auto; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+    .modal-title { font-size: 15px; font-weight: 600; }
+    .modal-close { background: none; border: none; color: #6b6560; cursor: pointer; font-size: 16px; padding: 4px; transition: color 0.2s; }
+    .modal-close:hover { color: #e8e3da; }
+
+    /* ── MSG DETAIL MODAL ── */
+    .msg-field { margin-bottom: 16px; }
+    .msg-field-label { font-size: 10px; color: #6b6560; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 4px; }
+    .msg-field-value { font-size: 14px; color: #e8e3da; }
+    .msg-body { background: #0a0a0a; border: 1px solid #1a1a1a; padding: 14px; font-size: 13px; line-height: 1.6; color: #b8b0a6; white-space: pre-wrap; word-break: break-word; max-height: 200px; overflow-y: auto; }
+
+    /* ── SECTION ── */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* ── TOAST ── */
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #141414; border: 1px solid #252525; padding: 11px 18px; font-size: 13px; z-index: 200; transition: all 0.3s; transform: translateY(8px); opacity: 0; pointer-events: none; display: flex; align-items: center; gap: 8px; min-width: 180px; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.ok { border-color: rgba(34,197,94,0.3); color: #4ade80; }
+    .toast.err { border-color: rgba(239,68,68,0.3); color: #ef4444; }
+
+    /* ── HELPERS ── */
+    .divider { height: 1px; background: #1a1a1a; margin: 20px 0; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media(max-width:600px) { .form-grid-2 { grid-template-columns: 1fr; } .sidebar { display: none; } }
+    .info-box { background: #0a0a0a; border: 1px solid #1a1a1a; padding: 11px 14px; font-size: 12px; color: #6b6560; line-height: 1.5; }
+    .check-label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; color: #b8b0a6; }
+    input[type=checkbox] { accent-color: #c4973f; width: 14px; height: 14px; cursor: pointer; }
+    code { font-family: monospace; background: #141414; padding: 1px 5px; font-size: 11px; border-radius: 2px; color: #c4973f; }
   </style>
 </head>
 <body>
 
-<!-- LOGIN -->
-<div id="loginScreen" class="min-h-screen flex items-center justify-center">
-  <div class="card p-10 w-full max-w-sm">
-    <div style="font-family:'Georgia',serif;letter-spacing:0.15em" class="text-2xl text-center mb-2">LM <span style="color:#b8965a">LUSAMADE</span></div>
-    <p class="text-center text-muted text-sm mb-8">Painel de Administração</p>
-    <div class="space-y-4">
-      <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Utilizador</label><input id="l-user" type="text" placeholder="admin" class="input" value="admin"></div>
-      <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Password</label><input id="l-pass" type="password" placeholder="••••••••" class="input" onkeydown="if(event.key==='Enter')doLogin()"></div>
-      <div id="l-error" class="hidden text-red-400 text-sm text-center"></div>
-      <button onclick="doLogin()" class="btn-gold w-full py-3 mt-2">Entrar</button>
+<!-- ═══ LOGIN ═══ -->
+<div id="loginScreen">
+  <div style="width:100%;max-width:360px">
+    <div style="background:#0f0f0f;border:1px solid #1e1e1e;padding:36px 32px">
+      <div style="font-family:'Playfair Display',serif;font-size:22px;letter-spacing:0.18em;text-align:center;margin-bottom:4px">
+        LM <span style="color:#c4973f">LUSAMADE</span>
+      </div>
+      <p style="text-align:center;font-size:12px;color:#6b6560;margin-bottom:28px;letter-spacing:0.1em;text-transform:uppercase">Painel de Administração</p>
+      <form onsubmit="doLogin();return false;" autocomplete="on">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div>
+          <label class="inp-label">Utilizador</label>
+          <input id="l-user" type="text" name="username" class="inp" value="admin" placeholder="admin" autocomplete="username">
+        </div>
+        <div>
+          <label class="inp-label">Password</label>
+          <input id="l-pass" type="password" name="current-password" class="inp" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <div id="l-error" style="display:none;color:#ef4444;font-size:12px;text-align:center;padding:8px;background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.2)"></div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:12px;font-size:13px;margin-top:4px">
+          <i class="fas fa-arrow-right-to-bracket"></i> Entrar
+        </button>
+      </div>
+      </form>
     </div>
+    <p style="text-align:center;font-size:11px;color:#3a3530;margin-top:16px">© 2024 Lusamade · Acesso restrito</p>
   </div>
 </div>
 
-<!-- PAINEL -->
-<div id="adminPanel" class="hidden flex min-h-screen">
+<!-- ═══ PAINEL ═══ -->
+<div id="adminPanel">
 
-  <!-- Sidebar -->
-  <div class="sidebar flex flex-col p-4">
-    <div style="font-family:'Georgia',serif;letter-spacing:0.1em" class="text-lg px-2 py-4 mb-6">LM <span style="color:#b8965a">ADMIN</span></div>
-    <nav class="flex-1 space-y-1">
-      <div class="nav-item active" onclick="showSection('dashboard')"><i class="fas fa-chart-line icon"></i> Dashboard</div>
-      <div class="nav-item" onclick="showSection('mensagens')"><i class="fas fa-envelope icon"></i> Mensagens <span id="badge-mensagens" class="ml-auto badge badge-new hidden">0</span></div>
-      <div class="nav-item" onclick="showSection('portfolio')"><i class="fas fa-images icon"></i> Portfolio</div>
-      <div class="nav-item" onclick="showSection('testemunhos')"><i class="fas fa-star icon"></i> Testemunhos</div>
-      <div class="nav-item" onclick="showSection('configuracoes')"><i class="fas fa-cog icon"></i> Configurações</div>
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="mark">LM <span style="color:#c4973f">ADMIN</span></div>
+      <div class="sub">Lusamade</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" data-sec="dashboard" onclick="showSection(this,'dashboard')">
+        <i class="fas fa-chart-line icon"></i> Dashboard
+      </div>
+      <div class="nav-item" data-sec="mensagens" onclick="showSection(this,'mensagens')">
+        <i class="fas fa-inbox icon"></i> Mensagens
+        <span class="badge-dot" id="dot-mensagens">0</span>
+      </div>
+      <div class="nav-item" data-sec="portfolio" onclick="showSection(this,'portfolio')">
+        <i class="fas fa-images icon"></i> Portfolio
+      </div>
+      <div class="nav-item" data-sec="testemunhos" onclick="showSection(this,'testemunhos')">
+        <i class="far fa-star icon"></i> Testemunhos
+      </div>
+      <div class="nav-item" data-sec="configuracoes" onclick="showSection(this,'configuracoes')">
+        <i class="fas fa-sliders icon"></i> Configurações
+      </div>
     </nav>
-    <div class="mt-auto pt-4 border-t border-border">
-      <a href="/" target="_blank" class="nav-item block"><i class="fas fa-external-link-alt icon"></i> Ver Site</a>
-      <div class="nav-item" onclick="doLogout()"><i class="fas fa-sign-out-alt icon"></i> Sair</div>
+    <div class="sidebar-footer">
+      <a href="/" target="_blank" class="nav-item"><i class="fas fa-arrow-up-right-from-square icon"></i> Ver Site</a>
+      <div class="nav-item" onclick="doLogout()"><i class="fas fa-right-from-bracket icon"></i> Sair</div>
     </div>
   </div>
 
-  <!-- Conteúdo -->
-  <div class="flex-1 overflow-auto">
-    <div class="p-8">
+  <!-- MAIN AREA -->
+  <div class="main">
 
-      <!-- DASHBOARD -->
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="topbar-sub" id="topbar-sub">Visão geral do site</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:11px;color:#4ade80;display:flex;align-items:center;gap:5px">
+          <span style="width:6px;height:6px;background:#4ade80;border-radius:50%;display:inline-block"></span> Online
+        </span>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ═══ DASHBOARD ═══ -->
       <div id="sec-dashboard" class="section active">
-        <h1 class="text-2xl font-semibold mb-2">Dashboard</h1>
-        <p class="text-muted text-sm mb-8">Bem-vindo ao painel da Lusamade.</p>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-          <div class="stat-card"><div class="text-muted text-xs uppercase tracking-widest mb-1">Mensagens</div><div id="d-mensagens" class="text-3xl font-semibold" style="color:#b8965a">—</div><div class="text-xs text-muted mt-1" id="d-mensagens-novas"></div></div>
-          <div class="stat-card"><div class="text-muted text-xs uppercase tracking-widest mb-1">Portfolio</div><div id="d-portfolio" class="text-3xl font-semibold" style="color:#b8965a">—</div><div class="text-xs text-muted mt-1">projetos ativos</div></div>
-          <div class="stat-card"><div class="text-muted text-xs uppercase tracking-widest mb-1">Testemunhos</div><div id="d-testemunhos" class="text-3xl font-semibold" style="color:#b8965a">—</div><div class="text-xs text-muted mt-1">ativos no site</div></div>
-          <div class="stat-card"><div class="text-muted text-xs uppercase tracking-widest mb-1">Estado</div><div class="text-xl font-semibold text-green-400 mt-1"><i class="fas fa-circle text-xs mr-1"></i>Online</div><div class="text-xs text-muted mt-1">Site ativo</div></div>
+
+        <!-- Saudação -->
+        <div style="margin-bottom:20px">
+          <div style="font-size:18px;font-weight:600;color:#e8e3da" id="d-greeting">Olá 👋</div>
+          <div style="font-size:12px;color:#6b6560;margin-top:2px" id="d-datetime">—</div>
         </div>
-        <div class="card p-6">
-          <h2 class="font-semibold mb-4 text-sm uppercase tracking-widest text-muted">Últimas Mensagens</h2>
-          <div id="d-recent-msgs">A carregar...</div>
+
+        <!-- Stats grid -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px">
+          <div class="stat-card" style="cursor:pointer" onclick="goToMensagens()">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <div class="stat-label" style="margin:0">Mensagens</div>
+              <div style="width:32px;height:32px;background:rgba(196,151,63,0.1);border-radius:4px;display:flex;align-items:center;justify-content:center"><i class="fas fa-inbox" style="font-size:12px;color:#c4973f"></i></div>
+            </div>
+            <div class="stat-num" id="d-mensagens">—</div>
+            <div class="stat-sub" id="d-mensagens-novas">a carregar...</div>
+          </div>
+          <div class="stat-card" style="cursor:pointer" onclick="showSection(document.querySelector('[data-sec=portfolio]'),'portfolio')">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <div class="stat-label" style="margin:0">Portfolio</div>
+              <div style="width:32px;height:32px;background:rgba(196,151,63,0.1);border-radius:4px;display:flex;align-items:center;justify-content:center"><i class="fas fa-images" style="font-size:12px;color:#c4973f"></i></div>
+            </div>
+            <div class="stat-num" id="d-portfolio">—</div>
+            <div class="stat-sub">projetos ativos</div>
+          </div>
+          <div class="stat-card" style="cursor:pointer" onclick="showSection(document.querySelector('[data-sec=testemunhos]'),'testemunhos')">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <div class="stat-label" style="margin:0">Testemunhos</div>
+              <div style="width:32px;height:32px;background:rgba(196,151,63,0.1);border-radius:4px;display:flex;align-items:center;justify-content:center"><i class="far fa-star" style="font-size:12px;color:#c4973f"></i></div>
+            </div>
+            <div class="stat-num" id="d-testemunhos">—</div>
+            <div class="stat-sub">ativos no site</div>
+          </div>
+          <div class="stat-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <div class="stat-label" style="margin:0">Estado</div>
+              <div style="width:6px;height:6px;background:#4ade80;border-radius:50%;box-shadow:0 0 6px #4ade80"></div>
+            </div>
+            <div style="font-size:20px;font-weight:600;color:#4ade80;margin-top:2px">Online</div>
+            <div class="stat-sub">Site ativo e funcional</div>
+          </div>
+        </div>
+
+        <!-- Mensagens não lidas destaque -->
+        <div id="d-unread-banner" style="display:none;background:rgba(196,151,63,0.06);border:1px solid rgba(196,151,63,0.2);padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:10px">
+            <i class="fas fa-bell" style="color:#c4973f;font-size:14px"></i>
+            <span style="font-size:13px;color:#e8e3da" id="d-unread-text">Tens mensagens por ler</span>
+          </div>
+          <button class="btn-primary btn-sm" onclick="goToMensagens()">Ver agora</button>
+        </div>
+
+        <div class="card">
+          <div style="padding:16px 18px;border-bottom:1px solid #1a1a1a;display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6b6560">Últimas Mensagens</span>
+            <button class="btn-ghost btn-sm" onclick="goToMensagens()">Ver todas</button>
+          </div>
+          <div id="d-recent-msgs" style="padding:8px 0">
+            <div style="padding:20px;text-align:center;color:#4a4540;font-size:13px">A carregar...</div>
+          </div>
         </div>
       </div>
 
-      <!-- MENSAGENS -->
+      <!-- ═══ MENSAGENS ═══ -->
       <div id="sec-mensagens" class="section">
-        <div class="flex items-center justify-between mb-8">
-          <div><h1 class="text-2xl font-semibold mb-1">Mensagens</h1><p class="text-muted text-sm">Pedidos de orçamento e contactos recebidos.</p></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+          <span style="font-size:13px;color:#6b6560">Pedidos de orçamento recebidos pelo formulário do site.</span>
+          <div style="display:flex;gap:8px">
+            <button onclick="filterMsgs('all')" class="btn-ghost btn-sm" id="f-all" style="border-color:#333;color:#e8e3da">Todas</button>
+            <button onclick="filterMsgs('novas')" class="btn-ghost btn-sm" id="f-novas">Por ler</button>
+            <button onclick="filterMsgs('lidas')" class="btn-ghost btn-sm" id="f-lidas">Lidas</button>
+          </div>
         </div>
-        <div class="card overflow-hidden">
-          <div id="msgs-list">A carregar...</div>
+        <div class="card" style="overflow:hidden">
+          <div id="msgs-list">
+            <div style="padding:32px;text-align:center;color:#4a4540;font-size:13px">A carregar...</div>
+          </div>
         </div>
       </div>
 
-      <!-- PORTFOLIO -->
+      <!-- ═══ PORTFOLIO ═══ -->
       <div id="sec-portfolio" class="section">
-        <div class="flex items-center justify-between mb-8">
-          <div><h1 class="text-2xl font-semibold mb-1">Portfolio</h1><p class="text-muted text-sm">Gerir projetos apresentados no site.</p></div>
-          <button onclick="openPortfolioModal()" class="btn-gold"><i class="fas fa-plus mr-2"></i>Novo Projeto</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <span style="font-size:13px;color:#6b6560">Projetos apresentados no site.</span>
+          <button onclick="openPortfolioModal()" class="btn-primary"><i class="fas fa-plus"></i> Novo Projeto</button>
         </div>
-        <div class="card overflow-hidden">
-          <table class="w-full text-sm">
-            <thead><tr class="border-b border-border text-muted text-xs uppercase tracking-widest">
-              <th class="text-left p-4">Projeto</th>
-              <th class="text-left p-4 hidden md:table-cell">Categoria</th>
-              <th class="text-left p-4 hidden md:table-cell">Local · Ano</th>
-              <th class="text-left p-4">Destaque</th>
-              <th class="text-left p-4">Estado</th>
-              <th class="text-right p-4">Ações</th>
-            </tr></thead>
-            <tbody id="portfolio-list"><tr><td colspan="6" class="p-8 text-center text-muted">A carregar...</td></tr></tbody>
+        <div class="card" style="overflow:hidden">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Projeto</th>
+                <th class="hidden-sm">Categoria</th>
+                <th class="hidden-sm">Local · Ano</th>
+                <th>Destaque</th>
+                <th>Estado</th>
+                <th style="text-align:right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="portfolio-list">
+              <tr><td colspan="6" style="text-align:center;color:#4a4540;padding:32px">A carregar...</td></tr>
+            </tbody>
           </table>
         </div>
       </div>
 
-      <!-- TESTEMUNHOS -->
+      <!-- ═══ TESTEMUNHOS ═══ -->
       <div id="sec-testemunhos" class="section">
-        <div class="flex items-center justify-between mb-8">
-          <div><h1 class="text-2xl font-semibold mb-1">Testemunhos</h1><p class="text-muted text-sm">Gerir avaliações e testemunhos de clientes.</p></div>
-          <button onclick="openTestModal()" class="btn-gold"><i class="fas fa-plus mr-2"></i>Novo Testemunho</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <span style="font-size:13px;color:#6b6560">Avaliações visíveis no site.</span>
+          <button onclick="openTestModal()" class="btn-primary"><i class="fas fa-plus"></i> Novo Testemunho</button>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="test-list">
-          <div class="col-span-full text-center text-muted p-8">A carregar...</div>
+        <div id="test-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">
+          <div style="color:#4a4540;font-size:13px;padding:24px">A carregar...</div>
         </div>
       </div>
 
-      <!-- CONFIGURAÇÕES -->
+      <!-- ═══ CONFIGURAÇÕES ═══ -->
       <div id="sec-configuracoes" class="section">
-        <h1 class="text-2xl font-semibold mb-2">Configurações</h1>
-        <p class="text-muted text-sm mb-8">Dados de contacto e textos do site.</p>
-
-        <div class="flex border-b border-border mb-6 gap-0">
-          <button class="tab-btn active" onclick="showTab('tab-contactos', this)">Contactos</button>
-          <button class="tab-btn" onclick="showTab('tab-textos', this)">Textos</button>
-          <button class="tab-btn" onclick="showTab('tab-password', this)">Password</button>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="showTab('tab-contactos',this)">Contactos</button>
+          <button class="tab-btn" onclick="showTab('tab-textos',this)">Textos do Site</button>
+          <button class="tab-btn" onclick="showTab('tab-password',this)">Password</button>
         </div>
 
-        <!-- Tab Contactos -->
-        <div id="tab-contactos" class="card p-6 space-y-4">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Telefone</label><input id="cfg-telefone" class="input" placeholder="+351 9XX XXX XXX"></div>
-            <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Email</label><input id="cfg-email" class="input" placeholder="geral@lusamade.pt"></div>
-            <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Instagram (só username)</label><input id="cfg-instagram" class="input" placeholder="lusamade.interiores"></div>
-            <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">WhatsApp (número sem +)</label><input id="cfg-whatsapp" class="input" placeholder="351910000000"></div>
+        <!-- Tab: Contactos -->
+        <div id="tab-contactos">
+          <div class="card" style="padding:24px">
+            <p style="font-size:12px;color:#6b6560;margin-bottom:18px;line-height:1.6"><i class="fas fa-circle-info" style="color:#c4973f;margin-right:5px"></i>Estes dados aparecem no rodapé, na secção de contacto e nos links de WhatsApp do site.</p>
+            <div class="form-grid-2" style="margin-bottom:14px">
+              <div><label class="inp-label">Telefone <span style="color:#c4973f">*</span></label><input id="cfg-telefone" class="inp" placeholder="+351 9XX XXX XXX"></div>
+              <div><label class="inp-label">Email <span style="color:#c4973f">*</span></label><input id="cfg-email" class="inp" placeholder="geral@lusamade.pt"></div>
+              <div><label class="inp-label">Instagram (só username)</label><input id="cfg-instagram" class="inp" placeholder="lusamade.interiores"></div>
+              <div><label class="inp-label">WhatsApp (número sem +)</label><input id="cfg-whatsapp" class="inp" placeholder="351910000000"></div>
+              <div><label class="inp-label">Morada / Localização</label><input id="cfg-morada" class="inp" placeholder="Ex: Lisboa, Portugal"></div>
+              <div></div>
+              <div><label class="inp-label">Estatística — Projetos realizados</label><input id="cfg-stat_projetos" class="inp" placeholder="100+"></div>
+              <div><label class="inp-label">Estatística — Anos de experiência</label><input id="cfg-stat_anos" class="inp" placeholder="5+"></div>
+            </div>
+            <button onclick="saveConfigs(['telefone','email','instagram','whatsapp','morada','stat_projetos','stat_anos'])" class="btn-primary">
+              <i class="fas fa-floppy-disk"></i> Guardar Contactos
+            </button>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Nº Projetos (estatística)</label><input id="cfg-stat_projetos" class="input" placeholder="100+"></div>
-            <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Anos de Experiência</label><input id="cfg-stat_anos" class="input" placeholder="5+"></div>
+        </div>
+
+        <!-- Tab: Textos -->
+        <div id="tab-textos" style="display:none">
+          <div class="card" style="padding:24px">
+            <p style="font-size:12px;color:#6b6560;margin-bottom:18px;line-height:1.6"><i class="fas fa-circle-info" style="color:#c4973f;margin-right:5px"></i>Os textos são carregados dinamicamente. Guarda e recarrega a página para ver as alterações no site.</p>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div><label class="inp-label">Subtítulo do Hero (frase de apresentação)</label><textarea id="cfg-hero_subtitulo" rows="3" class="inp" style="resize:vertical" placeholder="Ex: Soluções completas em cozinhas, roupeiros e interiores..."></textarea></div>
+              <div class="divider"></div>
+              <div><label class="inp-label">Sobre Nós · Parágrafo 1</label><textarea id="cfg-sobre_texto1" rows="4" class="inp" style="resize:vertical" placeholder="Apresentação da empresa, missão e valores..."></textarea></div>
+              <div><label class="inp-label">Sobre Nós · Parágrafo 2</label><textarea id="cfg-sobre_texto2" rows="4" class="inp" style="resize:vertical" placeholder="Materiais, qualidade e compromisso com o cliente..."></textarea></div>
+            </div>
+            <div style="margin-top:18px">
+              <button onclick="saveConfigs(['hero_subtitulo','sobre_texto1','sobre_texto2'])" class="btn-primary">
+                <i class="fas fa-floppy-disk"></i> Guardar Textos
+              </button>
+            </div>
           </div>
-          <button onclick="saveConfigs(['telefone','email','instagram','whatsapp','stat_projetos','stat_anos'])" class="btn-gold">Guardar Alterações</button>
         </div>
 
-        <!-- Tab Textos -->
-        <div id="tab-textos" class="hidden card p-6 space-y-4">
-          <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Título Hero</label><input id="cfg-hero_titulo" class="input" placeholder="Transformamos espaços em experiências únicas"></div>
-          <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Subtítulo Hero</label><textarea id="cfg-hero_subtitulo" rows="3" class="input resize-none"></textarea></div>
-          <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Sobre Nós — Parágrafo 1</label><textarea id="cfg-sobre_texto1" rows="3" class="input resize-none"></textarea></div>
-          <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Sobre Nós — Parágrafo 2</label><textarea id="cfg-sobre_texto2" rows="3" class="input resize-none"></textarea></div>
-          <button onclick="saveConfigs(['hero_titulo','hero_subtitulo','sobre_texto1','sobre_texto2'])" class="btn-gold">Guardar Textos</button>
-        </div>
-
-        <!-- Tab Password -->
-        <div id="tab-password" class="hidden card p-6 max-w-sm space-y-4">
-          <p class="text-muted text-sm">Altere a sua password de acesso ao painel.</p>
-          <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Nova Password</label><input id="nova-pass" type="password" class="input" placeholder="Mínimo 6 caracteres"></div>
-          <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Confirmar Password</label><input id="conf-pass" type="password" class="input" placeholder="Repetir password"></div>
-          <button onclick="changePassword()" class="btn-gold">Alterar Password</button>
+        <!-- Tab: Password -->
+        <div id="tab-password" style="display:none;max-width:360px">
+          <div class="card" style="padding:24px">
+            <p style="font-size:13px;color:#6b6560;margin-bottom:18px">Alterar password de acesso ao painel.</p>
+            <form onsubmit="changePassword();return false;" autocomplete="off">
+            <input type="text" name="username" value="admin" style="display:none" autocomplete="username">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div><label class="inp-label">Nova Password</label><input id="nova-pass" type="password" class="inp" placeholder="Mínimo 6 caracteres" autocomplete="new-password"></div>
+              <div><label class="inp-label">Confirmar Password</label><input id="conf-pass" type="password" class="inp" placeholder="Repetir password" autocomplete="new-password"></div>
+            </div>
+            <div style="margin-top:18px">
+              <button type="submit" class="btn-primary">
+                <i class="fas fa-key"></i> Alterar Password
+              </button>
+            </div>
+            </form>
+          </div>
         </div>
       </div>
 
@@ -1573,277 +1777,385 @@ function adminPage() {
   </div>
 </div>
 
-<!-- MODAL PORTFOLIO -->
-<div class="modal" id="portfolioModal">
+<!-- ═══ MODAL: PORTFOLIO ═══ -->
+<div class="modal-backdrop" id="portfolioModal">
   <div class="modal-box">
-    <div class="flex items-center justify-between mb-6">
-      <h2 class="font-semibold" id="portfolio-modal-title">Novo Projeto</h2>
-      <button onclick="closeModal('portfolioModal')" class="text-muted hover:text-white"><i class="fas fa-times"></i></button>
+    <div class="modal-header">
+      <h2 class="modal-title" id="pm-modal-title">Novo Projeto</h2>
+      <button class="modal-close" onclick="closeModal('portfolioModal')"><i class="fas fa-times"></i></button>
     </div>
     <input type="hidden" id="pm-id">
-    <div class="space-y-4">
-      <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Título *</label><input id="pm-titulo" class="input" placeholder="Ex: Cozinha em Madeira de Carvalho"></div>
-      <div class="grid grid-cols-2 gap-3">
-        <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Categoria *</label>
-          <select id="pm-categoria" class="input">
-            <option value="Cozinha">Cozinha</option>
-            <option value="Sala">Sala</option>
-            <option value="Quarto">Quarto</option>
-            <option value="Closet">Closet</option>
-            <option value="Casa de Banho">Casa de Banho</option>
-            <option value="Escritório">Escritório</option>
-            <option value="Outro">Outro</option>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div><label class="inp-label">Título <span style="color:#c4973f">*</span></label><input id="pm-titulo" class="inp" placeholder="Ex: Cozinha em Madeira de Carvalho"></div>
+      <div class="form-grid-2">
+        <div>
+          <label class="inp-label">Categoria <span style="color:#c4973f">*</span></label>
+          <select id="pm-categoria" class="inp">
+            <option>Cozinha</option><option>Sala</option><option>Quarto</option>
+            <option>Closet</option><option>Casa de Banho</option><option>Escritório</option><option>Outro</option>
           </select>
         </div>
-        <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Ano</label><input id="pm-ano" class="input" placeholder="2024"></div>
+        <div><label class="inp-label">Ano</label><input id="pm-ano" class="inp" placeholder="2024"></div>
       </div>
-      <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Localização</label><input id="pm-localizacao" class="input" placeholder="Ex: Lisboa"></div>
-      <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Descrição</label><textarea id="pm-descricao" rows="3" class="input resize-none" placeholder="Breve descrição do projeto..."></textarea></div>
-      <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">URL da Imagem / Vídeo</label><input id="pm-imagem" class="input" placeholder="/static/portfolio/foto.jpg ou link externo"></div>
-      <div class="text-xs text-muted bg-black/20 rounded p-3"><i class="fas fa-info-circle mr-1"></i> Para imagens locais, coloca o ficheiro em <code>public/static/portfolio/</code> e usa o caminho <code>/static/portfolio/nome.jpg</code>. Para vídeos usa <code>/static/videos/nome.mp4</code>.</div>
-      <div class="flex items-center gap-4">
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="pm-destaque" class="accent-gold"><span class="text-sm">Projeto em Destaque</span></label>
-        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="pm-ativo" class="accent-gold" checked><span class="text-sm">Ativo no Site</span></label>
+      <div><label class="inp-label">Localização</label><input id="pm-localizacao" class="inp" placeholder="Ex: Lisboa"></div>
+      <div><label class="inp-label">Descrição</label><textarea id="pm-descricao" rows="3" class="inp" style="resize:vertical" placeholder="Breve descrição..."></textarea></div>
+      <div>
+        <label class="inp-label">URL da Imagem / Vídeo</label>
+        <input id="pm-imagem" class="inp" placeholder="https://... ou /static/portfolio/foto.jpg">
+        <div class="info-box" style="margin-top:8px">
+          <i class="fas fa-circle-info" style="color:#c4973f;margin-right:4px"></i>
+          Para ficheiros locais, coloca em <code>public/static/portfolio/</code> e usa <code>/static/portfolio/nome.jpg</code>.
+        </div>
       </div>
-      <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Ordem de Apresentação</label><input id="pm-ordem" type="number" class="input" placeholder="1" min="0"></div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <label class="check-label"><input type="checkbox" id="pm-destaque"> Projeto em Destaque</label>
+        <label class="check-label"><input type="checkbox" id="pm-ativo" checked> Ativo no Site</label>
+      </div>
+      <div><label class="inp-label">Ordem de Apresentação</label><input id="pm-ordem" type="number" class="inp" placeholder="1" min="0" style="max-width:120px"></div>
     </div>
-    <div class="flex gap-3 mt-6">
-      <button onclick="savePortfolio()" class="btn-gold flex-1">Guardar</button>
-      <button onclick="closeModal('portfolioModal')" class="btn-outline">Cancelar</button>
+    <div style="display:flex;gap:10px;margin-top:22px">
+      <button onclick="savePortfolio()" class="btn-primary" style="flex:1;justify-content:center"><i class="fas fa-floppy-disk"></i> Guardar</button>
+      <button onclick="closeModal('portfolioModal')" class="btn-ghost">Cancelar</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL TESTEMUNHO -->
-<div class="modal" id="testModal">
+<!-- ═══ MODAL: TESTEMUNHO ═══ -->
+<div class="modal-backdrop" id="testModal">
   <div class="modal-box">
-    <div class="flex items-center justify-between mb-6">
-      <h2 class="font-semibold" id="test-modal-title">Novo Testemunho</h2>
-      <button onclick="closeModal('testModal')" class="text-muted hover:text-white"><i class="fas fa-times"></i></button>
+    <div class="modal-header">
+      <h2 class="modal-title" id="tm-modal-title">Novo Testemunho</h2>
+      <button class="modal-close" onclick="closeModal('testModal')"><i class="fas fa-times"></i></button>
     </div>
     <input type="hidden" id="tm-id">
-    <div class="space-y-4">
-      <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Nome do Cliente *</label><input id="tm-nome" class="input" placeholder="Ex: Ana Ferreira"></div>
-      <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Local · Serviço</label><input id="tm-local" class="input" placeholder="Ex: Lisboa · Cozinha"></div>
-      <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Testemunho *</label><textarea id="tm-texto" rows="4" class="input resize-none" placeholder="O que o cliente disse..."></textarea></div>
-      <div><label class="text-xs text-muted uppercase tracking-widest mb-1 block">Estrelas</label>
-        <select id="tm-estrelas" class="input">
-          <option value="5">⭐⭐⭐⭐⭐ (5)</option>
-          <option value="4">⭐⭐⭐⭐ (4)</option>
-          <option value="3">⭐⭐⭐ (3)</option>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div><label class="inp-label">Nome do Cliente <span style="color:#c4973f">*</span></label><input id="tm-nome" class="inp" placeholder="Ex: Ana Ferreira"></div>
+      <div><label class="inp-label">Local · Serviço</label><input id="tm-local" class="inp" placeholder="Ex: Lisboa · Cozinha"></div>
+      <div><label class="inp-label">Testemunho <span style="color:#c4973f">*</span></label><textarea id="tm-texto" rows="4" class="inp" style="resize:vertical" placeholder="O que o cliente disse..."></textarea></div>
+      <div>
+        <label class="inp-label">Avaliação</label>
+        <select id="tm-estrelas" class="inp" style="max-width:200px">
+          <option value="5">★★★★★ — Excelente</option>
+          <option value="4">★★★★ — Muito Bom</option>
+          <option value="3">★★★ — Bom</option>
         </select>
       </div>
-      <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="tm-ativo" class="accent-gold" checked><span class="text-sm">Ativo no Site</span></label>
+      <label class="check-label"><input type="checkbox" id="tm-ativo" checked> Visível no Site</label>
     </div>
-    <div class="flex gap-3 mt-6">
-      <button onclick="saveTestimony()" class="btn-gold flex-1">Guardar</button>
-      <button onclick="closeModal('testModal')" class="btn-outline">Cancelar</button>
+    <div style="display:flex;gap:10px;margin-top:22px">
+      <button onclick="saveTestimony()" class="btn-primary" style="flex:1;justify-content:center"><i class="fas fa-floppy-disk"></i> Guardar</button>
+      <button onclick="closeModal('testModal')" class="btn-ghost">Cancelar</button>
     </div>
   </div>
 </div>
 
-<!-- TOAST -->
+<!-- ═══ MODAL: VER MENSAGEM ═══ -->
+<div class="modal-backdrop" id="msgModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 class="modal-title">Mensagem Recebida</h2>
+      <button class="modal-close" onclick="closeModal('msgModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="msg-detail-content"></div>
+    <div style="display:flex;gap:10px;margin-top:20px" id="msg-detail-actions"></div>
+  </div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
 <div id="toast" class="toast"></div>
 
 <script>
   let TOKEN = '';
 
-  // ---- Auth ----
-  async function doLogin() {
-    const u = document.getElementById('l-user').value;
+  // ── AUTH ──
+  async function doLogin(event) {
+    if (event) event.preventDefault();
+    const u = document.getElementById('l-user').value.trim();
     const p = document.getElementById('l-pass').value;
+    const errEl = document.getElementById('l-error');
+    errEl.style.display = 'none';
     try {
       const res = await fetch('/api/admin/login', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({username:u, password:p})
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: u, password: p })
       });
       const d = await res.json();
       if (d.ok) {
         TOKEN = d.token;
-        document.getElementById('loginScreen').classList.add('hidden');
-        document.getElementById('adminPanel').classList.remove('hidden');
-        loadAll();
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('adminPanel').classList.add('visible');
+        loadDashboard();
       } else {
-        document.getElementById('l-error').textContent = 'Credenciais incorretas.';
-        document.getElementById('l-error').classList.remove('hidden');
+        errEl.textContent = 'Utilizador ou password incorretos.';
+        errEl.style.display = 'block';
       }
-    } catch(e) {
-      document.getElementById('l-error').textContent = 'Erro de ligação.';
-      document.getElementById('l-error').classList.remove('hidden');
+    } catch (e) {
+      errEl.textContent = 'Erro de ligação ao servidor.';
+      errEl.style.display = 'block';
     }
   }
 
   function doLogout() {
     TOKEN = '';
-    document.getElementById('loginScreen').classList.remove('hidden');
-    document.getElementById('adminPanel').classList.add('hidden');
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('adminPanel').classList.remove('visible');
   }
 
-  function api(url, opts={}) {
-    return fetch(url, { ...opts, headers: { 'Authorization': 'Bearer '+TOKEN, 'Content-Type':'application/json', ...(opts.headers||{}) } });
+  function api(url, opts = {}) {
+    return fetch(url, {
+      ...opts,
+      headers: { 'Authorization': 'Bearer ' + TOKEN, 'Content-Type': 'application/json', ...(opts.headers || {}) }
+    });
   }
 
-  // ---- Navegação ----
-  function showSection(id) {
+  // ── NAVIGATION ──
+  const topbarTitles = {
+    dashboard: ['Dashboard', 'Visão geral do site'],
+    mensagens: ['Mensagens', 'Pedidos de orçamento recebidos'],
+    portfolio: ['Portfolio', 'Projetos do site'],
+    testemunhos: ['Testemunhos', 'Avaliações de clientes'],
+    configuracoes: ['Configurações', 'Dados e textos do site']
+  };
+
+  function showSection(el, id) {
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-    document.getElementById('sec-'+id).classList.add('active');
-    event.currentTarget.classList.add('active');
-    if (id==='mensagens') loadMensagens();
-    if (id==='portfolio') loadPortfolio();
-    if (id==='testemunhos') loadTestimonials();
-    if (id==='configuracoes') loadConfigs();
-    if (id==='dashboard') loadDashboard();
+    document.getElementById('sec-' + id).classList.add('active');
+    el.classList.add('active');
+    const [title, sub] = topbarTitles[id] || ['', ''];
+    document.getElementById('topbar-title').textContent = title;
+    document.getElementById('topbar-sub').textContent = sub;
+    if (id === 'mensagens') loadMensagens();
+    else if (id === 'portfolio') loadPortfolio();
+    else if (id === 'testemunhos') loadTestimonials();
+    else if (id === 'configuracoes') loadConfigs();
+    else if (id === 'dashboard') loadDashboard();
   }
 
   function showTab(id, btn) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    ['tab-contactos','tab-textos','tab-password'].forEach(t => {
+    ['tab-contactos', 'tab-textos', 'tab-password'].forEach(t => {
       const el = document.getElementById(t);
-      if (el) el.classList.add('hidden');
+      if (el) el.style.display = 'none';
     });
     btn.classList.add('active');
-    document.getElementById(id).classList.remove('hidden');
+    document.getElementById(id).style.display = 'block';
   }
 
-  // ---- Toast ----
-  function toast(msg, type='success') {
+  // ── TOAST ──
+  function toast(msg, type = 'ok') {
     const t = document.getElementById('toast');
-    t.textContent = msg;
+    t.innerHTML = (type === 'ok' ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-circle-exclamation"></i>') + ' ' + msg;
     t.className = 'toast show ' + type;
     setTimeout(() => { t.className = 'toast'; }, 3000);
   }
 
-  // ---- Dashboard ----
+  // ── MODALS ──
+  function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+
+  // ── DASHBOARD ──
   async function loadDashboard() {
+    if (!TOKEN) return; // Não carregar sem autenticação
     try {
       const [msgs, port, test] = await Promise.all([
-        api('/api/admin/mensagens').then(r=>r.json()),
-        api('/api/admin/portfolio').then(r=>r.json()),
-        api('/api/admin/testemunhos').then(r=>r.json())
+        api('/api/admin/mensagens').then(r => r.json()),
+        api('/api/admin/portfolio').then(r => r.json()),
+        api('/api/admin/testemunhos').then(r => r.json())
       ]);
-      const novas = msgs.filter(m=>!m.lida).length;
+      if (!Array.isArray(msgs) || !Array.isArray(port) || !Array.isArray(test)) return;
+      const novas = msgs.filter(m => !m.lida).length;
       document.getElementById('d-mensagens').textContent = msgs.length;
-      document.getElementById('d-mensagens-novas').textContent = novas + ' não lida' + (novas!==1?'s':'');
-      document.getElementById('d-portfolio').textContent = port.filter(p=>p.ativo).length;
-      document.getElementById('d-testemunhos').textContent = test.filter(t=>t.ativo).length;
+      document.getElementById('d-mensagens-novas').textContent = novas + ' por ler';
+      document.getElementById('d-portfolio').textContent = port.filter(p => p.ativo).length;
+      document.getElementById('d-testemunhos').textContent = test.filter(t => t.ativo).length;
 
-      const recent = msgs.slice(0,5);
-      document.getElementById('d-recent-msgs').innerHTML = recent.length ? recent.map(m => \`
-        <div class="table-row flex items-center gap-4 p-3 rounded text-sm">
-          <div class="flex-1"><span class="font-medium">\${m.nome}</span> <span class="text-muted text-xs">\${m.email}</span></div>
-          <div class="text-muted text-xs hidden md:block">\${m.servico || 'Geral'}</div>
-          <div class="\${m.lida?'badge badge-read':'badge badge-new'}">\${m.lida?'Lida':'Nova'}</div>
-          <div class="text-muted text-xs">\${new Date(m.created_at).toLocaleDateString('pt-PT')}</div>
-        </div>\`).join('')
-        : '<p class="text-muted text-sm">Nenhuma mensagem ainda.</p>';
+      const dot = document.getElementById('dot-mensagens');
+      if (novas > 0) { dot.textContent = novas; dot.classList.add('show'); }
+      else { dot.classList.remove('show'); }
 
-      if (novas > 0) {
-        document.getElementById('badge-mensagens').textContent = novas;
-        document.getElementById('badge-mensagens').classList.remove('hidden');
+      // Banner de mensagens não lidas
+      const banner = document.getElementById('d-unread-banner');
+      if (banner) {
+        if (novas > 0) {
+          banner.style.display = 'flex';
+          const txt = document.getElementById('d-unread-text');
+          if (txt) txt.textContent = novas === 1 ? 'Tens 1 mensagem por ler' : 'Tens ' + novas + ' mensagens por ler';
+        } else {
+          banner.style.display = 'none';
+        }
       }
-    } catch(e) {}
+
+      const rec = msgs.slice(0, 6);
+      document.getElementById('d-recent-msgs').innerHTML = rec.length
+        ? rec.map(m => \`
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid #141414;cursor:pointer;transition:background 0.15s" onmouseenter="this.style.background='#0d0d0d'" onmouseleave="this.style.background=''" onclick="viewMsg(\${m.id})">
+            <div style="width:32px;height:32px;border-radius:50%;background:rgba(196,151,63,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:600;color:#c4973f">\${(m.nome||'?').charAt(0).toUpperCase()}</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">\${esc(m.nome)}</div>
+              <div style="font-size:11px;color:#6b6560;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">\${esc(m.email)} · \${esc(m.servico||'Sem serviço')}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+              <span class="badge \${m.lida ? 'badge-read' : 'badge-new'}">\${m.lida ? 'Lida' : 'Nova'}</span>
+              <span style="font-size:11px;color:#4a4540">\${fmtDate(m.created_at)}</span>
+            </div>
+          </div>\`).join('')
+        : '<div style="padding:24px 18px;text-align:center;font-size:13px;color:#4a4540">Nenhuma mensagem ainda.</div>';
+    } catch (e) { console.error(e); }
   }
 
-  // ---- Mensagens ----
+  // ── MENSAGENS ──
+  let allMsgs = [];
+  let currentFilter = 'all';
+
   async function loadMensagens() {
     try {
-      const msgs = await api('/api/admin/mensagens').then(r=>r.json());
-      const el = document.getElementById('msgs-list');
-      if (!msgs.length) { el.innerHTML='<p class="p-8 text-center text-muted text-sm">Nenhuma mensagem recebida.</p>'; return; }
-      el.innerHTML = \`<table class="w-full text-sm">
-        <thead><tr class="border-b border-border text-muted text-xs uppercase tracking-widest">
-          <th class="text-left p-4">Remetente</th>
-          <th class="text-left p-4 hidden md:table-cell">Serviço</th>
-          <th class="text-left p-4 hidden lg:table-cell">Mensagem</th>
-          <th class="text-left p-4">Estado</th>
-          <th class="text-left p-4 hidden md:table-cell">Data</th>
-          <th class="text-right p-4">Ações</th>
+      allMsgs = await api('/api/admin/mensagens').then(r => r.json());
+      filterMsgs(currentFilter);
+    } catch (e) {}
+  }
+
+  function filterMsgs(filter) {
+    currentFilter = filter;
+    ['all','novas','lidas'].forEach(f => {
+      const btn = document.getElementById('f-' + f);
+      if (btn) { btn.style.color = f === filter ? '#e8e3da' : ''; btn.style.borderColor = f === filter ? '#333' : ''; }
+    });
+    if (filter === 'novas') renderMsgs(allMsgs.filter(m => !m.lida));
+    else if (filter === 'lidas') renderMsgs(allMsgs.filter(m => m.lida));
+    else renderMsgs(allMsgs);
+  }
+
+  function renderMsgs(msgs) {
+    const el = document.getElementById('msgs-list');
+    if (!msgs.length) {
+      el.innerHTML = '<div style="padding:48px;text-align:center;color:#4a4540;font-size:13px"><i class="fas fa-inbox" style="font-size:28px;display:block;margin-bottom:10px;opacity:0.3"></i>Nenhuma mensagem recebida.</div>';
+      return;
+    }
+    el.innerHTML = \`
+      <table class="data-table">
+        <thead><tr>
+          <th>Remetente</th>
+          <th>Tipo de Projeto</th>
+          <th>Mensagem</th>
+          <th>Estado</th>
+          <th>Data</th>
+          <th style="text-align:right">Ações</th>
         </tr></thead>
-        <tbody>\${msgs.map(m=>\`
-          <tr class="table-row">
-            <td class="p-4"><div class="font-medium">\${m.nome}</div><div class="text-muted text-xs">\${m.email}</div>\${m.telefone?'<div class="text-muted text-xs">'+m.telefone+'</div>':''}</td>
-            <td class="p-4 text-muted hidden md:table-cell">\${m.servico||'—'}</td>
-            <td class="p-4 text-muted hidden lg:table-cell" style="max-width:200px"><div class="truncate">\${m.mensagem}</div></td>
-            <td class="p-4"><span class="\${m.lida?'badge badge-read':'badge badge-new'}">\${m.lida?'Lida':'Nova'}</span></td>
-            <td class="p-4 text-muted text-xs hidden md:table-cell">\${new Date(m.created_at).toLocaleDateString('pt-PT')}</td>
-            <td class="p-4 text-right space-x-2">
-              \${!m.lida?'<button onclick="markRead('+m.id+')" class="btn-outline btn-sm"><i class="fas fa-check"></i></button>':''}
-              <button onclick="showMsg(\`\${m.nome}\`,\`\${m.email}\`,\`\${m.telefone||''}\`,\`\${m.servico||''}\`,\`\${m.mensagem}\`)" class="btn-outline btn-sm"><i class="fas fa-eye"></i></button>
+        <tbody>\${msgs.map(m => \`
+          <tr>
+            <td>
+              <div style="font-weight:500">\${esc(m.nome)}</div>
+              <div style="font-size:11px;color:#6b6560">\${esc(m.email)}</div>
+              \${m.telefone ? '<div style="font-size:11px;color:#6b6560">'+esc(m.telefone)+'</div>' : ''}
+            </td>
+            <td style="color:#b8b0a6">\${esc(m.servico||'—')}</td>
+            <td style="max-width:220px"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#b8b0a6;font-size:12px">\${esc(m.mensagem)}</div></td>
+            <td><span class="badge \${m.lida ? 'badge-read' : 'badge-new'}">\${m.lida ? 'Lida' : 'Nova'}</span></td>
+            <td style="font-size:11px;color:#6b6560;white-space:nowrap">\${fmtDate(m.created_at)}</td>
+            <td style="text-align:right;white-space:nowrap">
+              <button onclick="viewMsg(\${m.id})" class="btn-secondary btn-sm" style="margin-right:4px"><i class="fas fa-eye"></i></button>
+              \${!m.lida ? '<button onclick="markRead('+m.id+')" class="btn-secondary btn-sm" style="margin-right:4px" title="Marcar como lida"><i class="fas fa-check"></i></button>' : ''}
               <button onclick="deleteMensagem(\${m.id})" class="btn-danger btn-sm"><i class="fas fa-trash"></i></button>
             </td>
           </tr>\`).join('')}
-        </tbody></table>\`;
-    } catch(e) {}
+        </tbody>
+      </table>\`;
   }
 
-  function showMsg(nome,email,tel,serv,msg) {
-    alert(\`De: \${nome} (\${email})\nTelefone: \${tel||'—'}\nServiço: \${serv||'—'}\n\nMensagem:\n\${msg}\`);
+  function viewMsg(id) {
+    const m = allMsgs.find(x => x.id === id);
+    if (!m) return;
+    document.getElementById('msg-detail-content').innerHTML = \`
+      <div class="msg-field"><div class="msg-field-label">Nome</div><div class="msg-field-value">\${esc(m.nome)}</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+        <div class="msg-field" style="margin:0"><div class="msg-field-label">Email</div><a href="mailto:\${esc(m.email)}" style="color:#c4973f;font-size:14px">\${esc(m.email)}</a></div>
+        <div class="msg-field" style="margin:0"><div class="msg-field-label">Telefone</div><a href="tel:\${esc(m.telefone||'')}" style="color:#c4973f;font-size:14px">\${esc(m.telefone||'—')}</a></div>
+      </div>
+      <div class="msg-field"><div class="msg-field-label">Tipo de Projeto</div><div class="msg-field-value">\${esc(m.servico||'—')}</div></div>
+      <div class="msg-field"><div class="msg-field-label">Mensagem</div><div class="msg-body">\${esc(m.mensagem)}</div></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px">
+        <span class="badge \${m.lida ? 'badge-read' : 'badge-new'}">\${m.lida ? 'Lida' : 'Nova'}</span>
+        <span style="font-size:11px;color:#6b6560">\${fmtDate(m.created_at)}</span>
+      </div>\`;
+    document.getElementById('msg-detail-actions').innerHTML = \`
+      \${!m.lida ? '<button onclick="markRead('+m.id+');closeModal(\\'msgModal\\')" class="btn-primary"><i class="fas fa-check"></i> Marcar como Lida</button>' : ''}
+      <a href="mailto:\${esc(m.email)}" class="btn-secondary"><i class="fas fa-reply"></i> Responder por Email</a>
+      \${m.telefone ? '<a href="https://wa.me/'+m.telefone.replace(/[^0-9]/g,'')+'" target="_blank" class="btn-secondary"><i class="fab fa-whatsapp"></i> WhatsApp</a>' : ''}
+    \`;
+    openModal('msgModal');
+    if (!m.lida) { markRead(m.id, false); }
   }
 
-  async function markRead(id) {
-    await api('/api/admin/mensagens/'+id+'/lida',{method:'PUT'});
-    toast('Marcada como lida!');
-    loadMensagens();
-    loadDashboard();
+  async function markRead(id, reload = true) {
+    await api('/api/admin/mensagens/' + id + '/lida', { method: 'PUT' });
+    const m = allMsgs.find(x => x.id === id);
+    if (m) m.lida = 1;
+    if (reload) { toast('Marcada como lida!'); loadMensagens(); loadDashboard(); }
   }
 
   async function deleteMensagem(id) {
     if (!confirm('Eliminar esta mensagem?')) return;
-    await api('/api/admin/mensagens/'+id,{method:'DELETE'});
+    await api('/api/admin/mensagens/' + id, { method: 'DELETE' });
     toast('Mensagem eliminada.');
+    closeModal('msgModal');
     loadMensagens();
     loadDashboard();
   }
 
-  // ---- Portfolio ----
+  // ── PORTFOLIO ──
   async function loadPortfolio() {
     try {
-      const items = await api('/api/admin/portfolio').then(r=>r.json());
+      const items = await api('/api/admin/portfolio').then(r => r.json());
       const el = document.getElementById('portfolio-list');
-      if (!items.length) { el.innerHTML='<tr><td colspan="6" class="p-8 text-center text-muted text-sm">Nenhum projeto. Adicione o primeiro!</td></tr>'; return; }
-      el.innerHTML = items.map(p=>\`
-        <tr class="table-row">
-          <td class="p-4"><div class="font-medium">\${p.titulo}</div><div class="text-muted text-xs truncate" style="max-width:200px">\${p.imagem_url||'Sem imagem'}</div></td>
-          <td class="p-4 text-muted hidden md:table-cell">\${p.categoria}</td>
-          <td class="p-4 text-muted text-xs hidden md:table-cell">\${p.localizacao||'—'}\${p.ano?' · '+p.ano:''}</td>
-          <td class="p-4">\${p.destaque?'<span class="badge badge-new"><i class="fas fa-star mr-1 text-[10px]"></i>Destaque</span>':'<span class="text-muted text-xs">—</span>'}</td>
-          <td class="p-4"><span class="\${p.ativo?'badge badge-active':'badge badge-inactive'}">\${p.ativo?'Ativo':'Oculto'}</span></td>
-          <td class="p-4 text-right space-x-2">
-            <button onclick="editPortfolio(\${p.id})" class="btn-outline btn-sm"><i class="fas fa-edit"></i></button>
+      if (!items.length) {
+        el.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:32px;color:#4a4540">Nenhum projeto. Crie o primeiro!</td></tr>';
+        return;
+      }
+      el.innerHTML = items.map(p => \`
+        <tr>
+          <td>
+            <div style="font-weight:500">\${esc(p.titulo)}</div>
+            \${p.imagem_url ? '<div style="font-size:11px;color:#4a4540;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(p.imagem_url)+'</div>' : ''}
+          </td>
+          <td style="color:#b8b0a6">\${esc(p.categoria)}</td>
+          <td style="font-size:12px;color:#6b6560">\${esc(p.localizacao||'—')}\${p.ano ? ' · '+p.ano : ''}</td>
+          <td>\${p.destaque ? '<span class="badge badge-star"><i class="fas fa-star" style="font-size:9px;margin-right:3px"></i>Destaque</span>' : '<span style="color:#3a3530;font-size:12px">—</span>'}</td>
+          <td><span class="badge \${p.ativo ? 'badge-on' : 'badge-off'}">\${p.ativo ? 'Ativo' : 'Oculto'}</span></td>
+          <td style="text-align:right;white-space:nowrap">
+            <button onclick="editPortfolio(\${p.id})" class="btn-secondary btn-sm" style="margin-right:4px"><i class="fas fa-pen"></i></button>
             <button onclick="deletePortfolio(\${p.id})" class="btn-danger btn-sm"><i class="fas fa-trash"></i></button>
           </td>
         </tr>\`).join('');
-    } catch(e) {}
+    } catch (e) {}
   }
 
-  let portfolioData = [];
   async function editPortfolio(id) {
-    const items = await api('/api/admin/portfolio').then(r=>r.json());
-    const p = items.find(x=>x.id==id);
+    const items = await api('/api/admin/portfolio').then(r => r.json());
+    const p = items.find(x => x.id == id);
     if (!p) return;
     document.getElementById('pm-id').value = p.id;
     document.getElementById('pm-titulo').value = p.titulo;
     document.getElementById('pm-categoria').value = p.categoria;
-    document.getElementById('pm-ano').value = p.ano||'';
-    document.getElementById('pm-localizacao').value = p.localizacao||'';
-    document.getElementById('pm-descricao').value = p.descricao||'';
-    document.getElementById('pm-imagem').value = p.imagem_url||'';
+    document.getElementById('pm-ano').value = p.ano || '';
+    document.getElementById('pm-localizacao').value = p.localizacao || '';
+    document.getElementById('pm-descricao').value = p.descricao || '';
+    document.getElementById('pm-imagem').value = p.imagem_url || '';
     document.getElementById('pm-destaque').checked = !!p.destaque;
     document.getElementById('pm-ativo').checked = !!p.ativo;
-    document.getElementById('pm-ordem').value = p.ordem||0;
-    document.getElementById('portfolio-modal-title').textContent = 'Editar Projeto';
+    document.getElementById('pm-ordem').value = p.ordem || 0;
+    document.getElementById('pm-modal-title').textContent = 'Editar Projeto';
     openModal('portfolioModal');
   }
 
   function openPortfolioModal() {
-    ['pm-id','pm-titulo','pm-localizacao','pm-descricao','pm-imagem'].forEach(id=>document.getElementById(id).value='');
+    ['pm-id', 'pm-titulo', 'pm-localizacao', 'pm-descricao', 'pm-imagem'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('pm-ano').value = new Date().getFullYear();
     document.getElementById('pm-destaque').checked = false;
     document.getElementById('pm-ativo').checked = true;
     document.getElementById('pm-ordem').value = 0;
     document.getElementById('pm-categoria').value = 'Cozinha';
-    document.getElementById('portfolio-modal-title').textContent = 'Novo Projeto';
+    document.getElementById('pm-modal-title').textContent = 'Novo Projeto';
     openModal('portfolioModal');
   }
 
@@ -1858,70 +2170,76 @@ function adminPage() {
       imagem_url: document.getElementById('pm-imagem').value,
       destaque: document.getElementById('pm-destaque').checked,
       ativo: document.getElementById('pm-ativo').checked,
-      ordem: parseInt(document.getElementById('pm-ordem').value)||0
+      ordem: parseInt(document.getElementById('pm-ordem').value) || 0
     };
-    if (!data.titulo) { toast('Título obrigatório.','error'); return; }
+    if (!data.titulo) { toast('Título obrigatório.', 'err'); return; }
     try {
-      const url = id ? '/api/admin/portfolio/'+id : '/api/admin/portfolio';
-      const method = id ? 'PUT' : 'POST';
-      const res = await api(url,{method,body:JSON.stringify(data)});
+      const res = await api(id ? '/api/admin/portfolio/' + id : '/api/admin/portfolio', {
+        method: id ? 'PUT' : 'POST', body: JSON.stringify(data)
+      });
       const d = await res.json();
       if (d.ok) { toast('Projeto guardado!'); closeModal('portfolioModal'); loadPortfolio(); }
-      else toast(d.erro||'Erro.','error');
-    } catch(e) { toast('Erro ao guardar.','error'); }
+      else toast(d.erro || 'Erro.', 'err');
+    } catch (e) { toast('Erro ao guardar.', 'err'); }
   }
 
   async function deletePortfolio(id) {
-    if (!confirm('Eliminar este projeto do portfolio?')) return;
-    await api('/api/admin/portfolio/'+id,{method:'DELETE'});
+    if (!confirm('Eliminar este projeto?')) return;
+    await api('/api/admin/portfolio/' + id, { method: 'DELETE' });
     toast('Projeto eliminado.');
     loadPortfolio();
   }
 
-  // ---- Testemunhos ----
+  // ── TESTEMUNHOS ──
   async function loadTestimonials() {
     try {
-      const items = await api('/api/admin/testemunhos').then(r=>r.json());
+      const items = await api('/api/admin/testemunhos').then(r => r.json());
       const el = document.getElementById('test-list');
-      if (!items.length) { el.innerHTML='<div class="col-span-full text-center text-muted text-sm p-8">Nenhum testemunho. Adicione o primeiro!</div>'; return; }
-      el.innerHTML = items.map(t=>\`
-        <div class="card p-5">
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-yellow-400 text-sm">\${'★'.repeat(t.estrelas||5)}</span>
-            <span class="\${t.ativo?'badge badge-active':'badge badge-inactive'}">\${t.ativo?'Ativo':'Oculto'}</span>
+      if (!items.length) {
+        el.innerHTML = '<div style="color:#4a4540;font-size:13px;padding:24px">Nenhum testemunho ainda.</div>';
+        return;
+      }
+      el.innerHTML = items.map(t => \`
+        <div style="background:#0f0f0f;border:1px solid #1e1e1e;padding:18px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+            <span style="color:#c4973f;letter-spacing:0.05em">\${'★'.repeat(t.estrelas || 5)}</span>
+            <span class="badge \${t.ativo ? 'badge-on' : 'badge-off'}">\${t.ativo ? 'Ativo' : 'Oculto'}</span>
           </div>
-          <p class="text-sm text-muted italic leading-relaxed mb-4">"\${t.texto}"</p>
-          <div class="flex items-center gap-2 mb-4">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold" style="background:#b8965a;color:#000">\${t.nome.charAt(0)}</div>
-            <div><div class="text-sm font-medium">\${t.nome}</div><div class="text-xs text-muted">\${t.local_servico||''}</div></div>
+          <p style="font-size:13px;color:#b8b0a6;font-style:italic;line-height:1.6;margin-bottom:14px">"\${esc(t.texto)}"</p>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <div style="width:30px;height:30px;border-radius:50%;background:#c4973f;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#000;flex-shrink:0">\${t.nome.charAt(0).toUpperCase()}</div>
+            <div>
+              <div style="font-size:13px;font-weight:500">\${esc(t.nome)}</div>
+              <div style="font-size:11px;color:#6b6560">\${esc(t.local_servico || '')}</div>
+            </div>
           </div>
-          <div class="flex gap-2">
-            <button onclick="editTest(\${t.id})" class="btn-outline btn-sm flex-1"><i class="fas fa-edit mr-1"></i>Editar</button>
+          <div style="display:flex;gap:8px">
+            <button onclick="editTest(\${t.id})" class="btn-secondary btn-sm" style="flex:1;justify-content:center"><i class="fas fa-pen"></i> Editar</button>
             <button onclick="deleteTest(\${t.id})" class="btn-danger btn-sm"><i class="fas fa-trash"></i></button>
           </div>
         </div>\`).join('');
-    } catch(e) {}
+    } catch (e) {}
   }
 
   async function editTest(id) {
-    const items = await api('/api/admin/testemunhos').then(r=>r.json());
-    const t = items.find(x=>x.id==id);
+    const items = await api('/api/admin/testemunhos').then(r => r.json());
+    const t = items.find(x => x.id == id);
     if (!t) return;
     document.getElementById('tm-id').value = t.id;
     document.getElementById('tm-nome').value = t.nome;
-    document.getElementById('tm-local').value = t.local_servico||'';
+    document.getElementById('tm-local').value = t.local_servico || '';
     document.getElementById('tm-texto').value = t.texto;
-    document.getElementById('tm-estrelas').value = t.estrelas||5;
+    document.getElementById('tm-estrelas').value = t.estrelas || 5;
     document.getElementById('tm-ativo').checked = !!t.ativo;
-    document.getElementById('test-modal-title').textContent = 'Editar Testemunho';
+    document.getElementById('tm-modal-title').textContent = 'Editar Testemunho';
     openModal('testModal');
   }
 
   function openTestModal() {
-    ['tm-id','tm-nome','tm-local','tm-texto'].forEach(id=>document.getElementById(id).value='');
+    ['tm-id', 'tm-nome', 'tm-local', 'tm-texto'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('tm-estrelas').value = '5';
     document.getElementById('tm-ativo').checked = true;
-    document.getElementById('test-modal-title').textContent = 'Novo Testemunho';
+    document.getElementById('tm-modal-title').textContent = 'Novo Testemunho';
     openModal('testModal');
   }
 
@@ -1934,65 +2252,93 @@ function adminPage() {
       estrelas: parseInt(document.getElementById('tm-estrelas').value),
       ativo: document.getElementById('tm-ativo').checked
     };
-    if (!data.nome||!data.texto) { toast('Nome e texto obrigatórios.','error'); return; }
+    if (!data.nome || !data.texto) { toast('Nome e texto obrigatórios.', 'err'); return; }
     try {
-      const url = id?'/api/admin/testemunhos/'+id:'/api/admin/testemunhos';
-      const method = id?'PUT':'POST';
-      const res = await api(url,{method,body:JSON.stringify(data)});
+      const res = await api(id ? '/api/admin/testemunhos/' + id : '/api/admin/testemunhos', {
+        method: id ? 'PUT' : 'POST', body: JSON.stringify(data)
+      });
       const d = await res.json();
       if (d.ok) { toast('Testemunho guardado!'); closeModal('testModal'); loadTestimonials(); }
-      else toast(d.erro||'Erro.','error');
-    } catch(e) { toast('Erro ao guardar.','error'); }
+      else toast(d.erro || 'Erro.', 'err');
+    } catch (e) { toast('Erro ao guardar.', 'err'); }
   }
 
   async function deleteTest(id) {
     if (!confirm('Eliminar este testemunho?')) return;
-    await api('/api/admin/testemunhos/'+id,{method:'DELETE'});
+    await api('/api/admin/testemunhos/' + id, { method: 'DELETE' });
     toast('Testemunho eliminado.');
     loadTestimonials();
   }
 
-  // ---- Configurações ----
+  // ── CONFIGURAÇÕES ──
   async function loadConfigs() {
     try {
-      const items = await api('/api/admin/config').then(r=>r.json());
+      const items = await api('/api/admin/config').then(r => r.json());
       items.forEach(cfg => {
-        const el = document.getElementById('cfg-'+cfg.chave);
+        const el = document.getElementById('cfg-' + cfg.chave);
         if (el) el.value = cfg.valor;
       });
-    } catch(e) {}
+    } catch (e) {}
   }
 
   async function saveConfigs(keys) {
     try {
       await Promise.all(keys.map(k => {
-        const el = document.getElementById('cfg-'+k);
-        if (!el) return;
-        return api('/api/admin/config/'+k,{method:'PUT',body:JSON.stringify({valor:el.value})});
+        const el = document.getElementById('cfg-' + k);
+        if (!el) return Promise.resolve();
+        return api('/api/admin/config/' + k, { method: 'PUT', body: JSON.stringify({ valor: el.value }) });
       }));
       toast('Configurações guardadas!');
-    } catch(e) { toast('Erro ao guardar.','error'); }
+    } catch (e) { toast('Erro ao guardar.', 'err'); }
   }
 
   async function changePassword() {
     const nova = document.getElementById('nova-pass').value;
     const conf = document.getElementById('conf-pass').value;
-    if (nova !== conf) { toast('As passwords não coincidem.','error'); return; }
-    if (nova.length < 6) { toast('Mínimo 6 caracteres.','error'); return; }
+    if (nova !== conf) { toast('As passwords não coincidem.', 'err'); return; }
+    if (nova.length < 6) { toast('Mínimo 6 caracteres.', 'err'); return; }
     try {
-      const res = await api('/api/admin/password',{method:'PUT',body:JSON.stringify({nova_password:nova})});
+      const res = await api('/api/admin/password', { method: 'PUT', body: JSON.stringify({ nova_password: nova }) });
       const d = await res.json();
-      if (d.ok) { TOKEN = d.token; toast('Password alterada com sucesso!'); document.getElementById('nova-pass').value=''; document.getElementById('conf-pass').value=''; }
-      else toast(d.erro||'Erro.','error');
-    } catch(e) { toast('Erro.','error'); }
+      if (d.ok) {
+        TOKEN = d.token;
+        toast('Password alterada!');
+        document.getElementById('nova-pass').value = '';
+        document.getElementById('conf-pass').value = '';
+      } else toast(d.erro || 'Erro.', 'err');
+    } catch (e) { toast('Erro.', 'err'); }
   }
 
-  // ---- Modais ----
-  function openModal(id) { document.getElementById(id).classList.add('open'); }
-  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  // ── HELPERS ──
+  function esc(str) {
+    if (!str) return '';
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+  }
 
-  // ---- Iniciar ----
-  async function loadAll() { await loadDashboard(); }
+  function fmtDate(dt) {
+    try { return new Date(dt).toLocaleDateString('pt-PT', { day:'2-digit', month:'2-digit', year:'numeric' }); }
+    catch { return '—'; }
+  }
+
+  // ── GOTO HELPERS ──
+  function goToMensagens() {
+    const el = document.querySelector('[data-sec="mensagens"]');
+    if (el) showSection(el, 'mensagens');
+  }
+
+  // ── INIT ──
+  // Saudação é carregada mesmo sem login
+  (function initGreeting() {
+    const now = new Date();
+    const h = now.getHours();
+    const greet = h < 12 ? 'Bom dia' : h < 19 ? 'Boa tarde' : 'Boa noite';
+    const dayNames = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+    const monthNames = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    const greetEl = document.getElementById('d-greeting');
+    const dtEl = document.getElementById('d-datetime');
+    if (greetEl) greetEl.textContent = greet + ' \uD83D\uDC4B';
+    if (dtEl) dtEl.textContent = dayNames[now.getDay()] + ', ' + now.getDate() + ' de ' + monthNames[now.getMonth()] + ' de ' + now.getFullYear();
+  })();
 </script>
 </body>
 </html>`
