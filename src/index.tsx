@@ -280,30 +280,33 @@ function homePage() {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lusamade · Carpintaria & Interiores</title>
-  <meta name="description" content="Carpintaria, Interiores, Planeamento de Obra e Projetos 3D. Transformamos espaços em experiências únicas em todo Portugal.">
+  <title>Lusamade · Carpintaria por Medida & Interiores</title>
+  <meta name="description" content="Carpintaria por medida com foco no detalhe e qualidade. Cozinhas, roupeiros e interiores personalizados em todo Portugal.">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            'lusa-dark': '#0a0a0a',
+            'lusa-dark': '#080808',
             'lusa-black': '#111111',
-            'lusa-charcoal': '#1a1a1a',
-            'lusa-gray': '#2d2d2d',
-            'lusa-gold': '#b8965a',
-            'lusa-gold-light': '#d4b07a',
-            'lusa-cream': '#f5f0e8',
-            'lusa-beige': '#e8e0d0',
-            'lusa-warm': '#c8bba5',
+            'lusa-charcoal': '#141414',
+            'lusa-gray': '#252525',
+            'lusa-mid': '#3a3a3a',
+            'lusa-gold': '#c4973f',
+            'lusa-gold-light': '#d9b46a',
+            'lusa-gold-pale': '#e8d0a0',
+            'lusa-cream': '#f8f4ed',
+            'lusa-beige': '#ede5d8',
+            'lusa-warm': '#b8ad9e',
+            'lusa-muted': '#7a7269',
           },
           fontFamily: {
-            'serif': ['Cormorant Garamond', 'serif'],
+            'serif': ['Playfair Display', 'serif'],
             'sans': ['Inter', 'sans-serif'],
           }
         }
@@ -311,530 +314,1061 @@ function homePage() {
     }
   </script>
   <style>
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { background-color: #0a0a0a; color: #f5f0e8; }
-    .nav-link { position: relative; transition: color 0.3s ease; }
-    .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1px; background-color: #b8965a; transition: width 0.3s ease; }
+    body { background-color: #080808; color: #f8f4ed; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+    /* ——— NAV ——— */
+    #navbar { transition: all 0.4s ease; }
+    #navbar.scrolled { background: rgba(8,8,8,0.97); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(196,151,63,0.15); }
+    .nav-link { position: relative; color: #b8ad9e; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.3s; }
+    .nav-link::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: #c4973f; transition: width 0.35s ease; }
+    .nav-link:hover { color: #f8f4ed; }
     .nav-link:hover::after { width: 100%; }
-    .nav-link:hover { color: #b8965a; }
-    .hero-overlay { background: linear-gradient(to bottom, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.3) 40%, rgba(10,10,10,0.85) 100%); }
-    .gold-line { width: 60px; height: 1px; background: linear-gradient(to right, #b8965a, #d4b07a); }
-    .service-card { background: #1a1a1a; border: 1px solid #2d2d2d; transition: all 0.4s ease; }
-    .service-card:hover { border-color: #b8965a; transform: translateY(-4px); }
-    .service-card:hover .service-icon { color: #b8965a; }
-    .portfolio-item { overflow: hidden; position: relative; }
-    .portfolio-item img, .portfolio-item video { transition: transform 0.6s ease; }
-    .portfolio-item:hover img, .portfolio-item:hover video { transform: scale(1.05); }
-    .portfolio-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 60%); opacity: 0; transition: opacity 0.4s ease; }
-    .portfolio-item:hover .portfolio-overlay { opacity: 1; }
-    .stat-number { background: linear-gradient(135deg, #b8965a, #d4b07a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .btn-primary { background: linear-gradient(135deg, #b8965a, #c9a86e); color: #0a0a0a; transition: all 0.3s ease; letter-spacing: 0.1em; }
-    .btn-primary:hover { background: linear-gradient(135deg, #c9a86e, #d4b07a); transform: translateY(-1px); box-shadow: 0 8px 25px rgba(184,150,90,0.3); }
-    .btn-outline { border: 1px solid #b8965a; color: #b8965a; transition: all 0.3s ease; letter-spacing: 0.1em; }
-    .btn-outline:hover { background: #b8965a; color: #0a0a0a; }
-    .section-divider { width: 100%; height: 1px; background: linear-gradient(to right, transparent, #2d2d2d, transparent); }
-    .testimonial-card { background: #1a1a1a; border: 1px solid #2d2d2d; transition: border-color 0.3s ease; }
-    .testimonial-card:hover { border-color: #b8965a; }
-    .form-input { background: #1a1a1a; border: 1px solid #2d2d2d; color: #f5f0e8; transition: border-color 0.3s ease; }
-    .form-input:focus { outline: none; border-color: #b8965a; }
-    .form-input::placeholder { color: #555; }
-    .process-step { position: relative; }
-    .mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #0a0a0a; z-index: 100; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
-    .mobile-menu.open { display: flex; }
-    .animate-fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .animate-fade-up.visible { opacity: 1; transform: translateY(0); }
-    #navbar { transition: background 0.4s ease; }
-    #navbar.scrolled { background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #2d2d2d; }
-    .logo-text { font-family: 'Cormorant Garamond', serif; font-weight: 500; letter-spacing: 0.15em; }
-    .tag-gold { background: rgba(184,150,90,0.1); border: 1px solid rgba(184,150,90,0.3); color: #b8965a; }
-    .hero-media { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ——— LOGO ——— */
+    .logo-mark { font-family: 'Playfair Display', serif; font-weight: 500; letter-spacing: 0.18em; }
+
+    /* ——— HERO ——— */
+    .hero-gradient { background: linear-gradient(to bottom, rgba(8,8,8,0.2) 0%, rgba(8,8,8,0.1) 30%, rgba(8,8,8,0.55) 70%, rgba(8,8,8,0.96) 100%); }
+    .hero-img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-title { font-family: 'Playfair Display', serif; line-height: 1.02; letter-spacing: -0.02em; }
+    .hero-accent { color: #c4973f; font-style: italic; }
+
+    /* ——— TRUST BAR ——— */
+    .trust-bar { background: linear-gradient(135deg, #141414, #1c1c1c); border-top: 1px solid rgba(196,151,63,0.2); border-bottom: 1px solid rgba(196,151,63,0.2); }
+    .trust-dot { width: 4px; height: 4px; background: #c4973f; border-radius: 50%; }
+
+    /* ——— BUTTONS ——— */
+    .btn-gold { background: #c4973f; color: #080808; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding: 14px 32px; transition: all 0.3s ease; display: inline-block; }
+    .btn-gold:hover { background: #d9b46a; transform: translateY(-1px); box-shadow: 0 12px 32px rgba(196,151,63,0.25); }
+    .btn-ghost { border: 1px solid rgba(196,151,63,0.5); color: #c4973f; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding: 13px 32px; transition: all 0.3s ease; display: inline-block; }
+    .btn-ghost:hover { background: rgba(196,151,63,0.08); border-color: #c4973f; }
+
+    /* ——— DIVIDERS & ACCENTS ——— */
+    .gold-bar { width: 48px; height: 2px; background: linear-gradient(90deg, #c4973f, #d9b46a); display: inline-block; }
+    .section-line { height: 1px; background: linear-gradient(90deg, transparent, rgba(196,151,63,0.2), transparent); }
+    .label-tag { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: #c4973f; }
+
+    /* ——— SERVICES CARDS ——— */
+    .svc-card { background: #0f0f0f; border: 1px solid #252525; transition: all 0.4s ease; overflow: hidden; position: relative; }
+    .svc-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #c4973f, transparent); transform: scaleX(0); transition: transform 0.4s ease; }
+    .svc-card:hover { border-color: rgba(196,151,63,0.35); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .svc-card:hover::before { transform: scaleX(1); }
+    .svc-img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.6s ease; }
+    .svc-card:hover .svc-img { transform: scale(1.05); }
+
+    /* ——— PORTFOLIO ——— */
+    .port-item { overflow: hidden; position: relative; cursor: pointer; }
+    .port-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; display: block; }
+    .port-item:hover img { transform: scale(1.06); }
+    .port-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.3) 50%, transparent 100%); opacity: 0; transition: opacity 0.4s ease; display: flex; align-items: flex-end; padding: 24px; }
+    .port-item:hover .port-overlay { opacity: 1; }
+    .port-ver { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.85); background: rgba(196,151,63,0.9); color: #080808; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; padding: 10px 20px; opacity: 0; transition: all 0.35s ease; white-space: nowrap; }
+    .port-item:hover .port-ver { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .port-cat { background: rgba(196,151,63,0.15); border: 1px solid rgba(196,151,63,0.4); color: #c4973f; font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; padding: 3px 10px; display: inline-block; }
+
+    /* ——— PROCESS ——— */
+    .proc-number { font-family: 'Playfair Display', serif; font-size: 56px; font-weight: 400; color: rgba(196,151,63,0.12); line-height: 1; position: absolute; top: -8px; left: -8px; pointer-events: none; }
+    .proc-card { background: #0f0f0f; border: 1px solid #252525; padding: 36px 28px 28px; position: relative; overflow: hidden; transition: border-color 0.3s ease; }
+    .proc-card:hover { border-color: rgba(196,151,63,0.3); }
+    .proc-icon { width: 48px; height: 48px; border: 1px solid rgba(196,151,63,0.35); display: flex; align-items: center; justify-content: center; color: #c4973f; margin-bottom: 20px; }
+    .proc-connector { position: absolute; top: 50%; right: -1px; width: 2px; height: 40px; background: linear-gradient(to bottom, transparent, rgba(196,151,63,0.3), transparent); transform: translateY(-50%); }
+
+    /* ——— TESTIMONIALS ——— */
+    .test-card { background: #0f0f0f; border: 1px solid #252525; transition: border-color 0.35s ease; }
+    .test-card:hover { border-color: rgba(196,151,63,0.3); }
+    .test-quote { color: rgba(196,151,63,0.2); font-size: 80px; font-family: 'Playfair Display', serif; line-height: 0.8; display: block; margin-bottom: -12px; }
+
+    /* ——— FORM ——— */
+    .f-input { width: 100%; background: #0f0f0f; border: 1px solid #2a2a2a; color: #f8f4ed; padding: 13px 16px; font-family: 'Inter', sans-serif; font-size: 14px; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+    .f-input:focus { outline: none; border-color: rgba(196,151,63,0.6); box-shadow: 0 0 0 3px rgba(196,151,63,0.06); }
+    .f-input::placeholder { color: #4a4a4a; }
+    .f-label { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #7a7269; margin-bottom: 8px; display: block; }
+    .f-required { color: #c4973f; }
+    select.f-input option { background: #1a1a1a; }
+
+    /* ——— STATS ——— */
+    .stat-num { font-family: 'Playfair Display', serif; font-weight: 400; background: linear-gradient(135deg, #c4973f, #d9b46a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    /* ——— ABOUT ——— */
+    .about-img-frame { position: relative; }
+    .about-img-frame::before { content: ''; position: absolute; bottom: -16px; right: -16px; width: 100%; height: 100%; border: 1px solid rgba(196,151,63,0.2); pointer-events: none; z-index: 0; }
+    .about-img-frame img { position: relative; z-index: 1; }
+
+    /* ——— MOBILE MENU ——— */
+    .mob-menu { display: none; position: fixed; inset: 0; background: #080808; z-index: 200; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
+    .mob-menu.open { display: flex; }
+    .mob-link { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 400; color: #f8f4ed; letter-spacing: 0.05em; transition: color 0.2s; }
+    .mob-link:hover { color: #c4973f; }
+
+    /* ——— STICKY CTA MOBILE ——— */
+    .sticky-cta { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 90; padding: 12px 16px; background: rgba(8,8,8,0.96); border-top: 1px solid rgba(196,151,63,0.2); backdrop-filter: blur(12px); }
+    @media (max-width: 768px) { .sticky-cta { display: block; } }
+
+    /* ——— SCROLL BTN ——— */
+    #toTop { position: fixed; bottom: 80px; right: 20px; width: 44px; height: 44px; background: rgba(196,151,63,0.9); color: #080808; display: flex; align-items: center; justify-content: center; opacity: 0; transition: all 0.3s ease; z-index: 80; }
+    @media (min-width: 769px) { #toTop { bottom: 28px; right: 28px; } }
+    #toTop:hover { background: #c4973f; }
+
+    /* ——— ANIMATIONS ——— */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .fade-up.in { opacity: 1; transform: translateY(0); }
+    .fade-up.d1 { transition-delay: 0.1s; }
+    .fade-up.d2 { transition-delay: 0.2s; }
+    .fade-up.d3 { transition-delay: 0.3s; }
+    .fade-up.d4 { transition-delay: 0.4s; }
+
+    /* ——— CONTACT SECTION ——— */
+    .contact-info-row { display: flex; align-items: center; gap: 18px; padding: 18px 0; border-bottom: 1px solid #1e1e1e; }
+    .contact-icon { width: 42px; height: 42px; border: 1px solid rgba(196,151,63,0.3); display: flex; align-items: center; justify-content: center; color: #c4973f; flex-shrink: 0; }
+
+    /* ——— FOOTER ——— */
+    .footer-logo { font-family: 'Playfair Display', serif; font-weight: 500; letter-spacing: 0.2em; font-size: 20px; }
   </style>
 </head>
-<body class="antialiased">
+<body>
 
-  <!-- NAVBAR -->
-  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 py-5 flex items-center justify-between">
-    <a href="#home" class="logo-text text-xl text-lusa-cream tracking-widest flex items-center gap-3">
-      <img id="nav-logo" src="/static/logos/logo-white.png" alt="Lusamade" class="h-8 hidden">
-      <span id="nav-text">LM <span class="text-lusa-gold font-light text-sm ml-2 tracking-wider hidden sm:inline">LUSAMADE</span></span>
-    </a>
-    <ul class="hidden md:flex items-center gap-8">
-      <li><a href="#servicos" class="nav-link text-lusa-warm tracking-widest uppercase text-xs font-sans">Serviços</a></li>
-      <li><a href="#portfolio" class="nav-link text-lusa-warm tracking-widest uppercase text-xs font-sans">Portfolio</a></li>
-      <li><a href="#sobre" class="nav-link text-lusa-warm tracking-widest uppercase text-xs font-sans">Sobre Nós</a></li>
-      <li><a href="#processo" class="nav-link text-lusa-warm tracking-widest uppercase text-xs font-sans">Processo</a></li>
-      <li><a href="#contacto" class="btn-primary px-6 py-2 text-xs font-sans font-medium uppercase tracking-widest">Pedir Orçamento</a></li>
-    </ul>
-    <button class="md:hidden text-lusa-cream" onclick="toggleMenu()"><i class="fas fa-bars text-xl"></i></button>
-  </nav>
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 lg:px-10 py-5 flex items-center justify-between">
+  <a href="#inicio" class="logo-mark text-lg text-lusa-cream tracking-[0.18em] flex items-center gap-3">
+    <span>LM</span>
+    <span class="text-lusa-gold font-light text-xs tracking-[0.3em] hidden sm:inline">LUSAMADE</span>
+  </a>
+  <ul class="hidden md:flex items-center gap-8">
+    <li><a href="#servicos" class="nav-link">Serviços</a></li>
+    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+    <li><a href="#sobre" class="nav-link">Sobre</a></li>
+    <li><a href="#processo" class="nav-link">Processo</a></li>
+    <li>
+      <a href="#contacto" class="btn-gold">Pedir Orçamento</a>
+    </li>
+  </ul>
+  <button class="md:hidden text-lusa-cream p-2" onclick="openMenu()" aria-label="Menu">
+    <svg width="22" height="16" fill="none" stroke="currentColor" stroke-width="1.5">
+      <line x1="0" y1="1" x2="22" y2="1"/><line x1="0" y1="8" x2="22" y2="8"/><line x1="0" y1="15" x2="22" y2="15"/>
+    </svg>
+  </button>
+</nav>
 
-  <!-- MOBILE MENU -->
-  <div class="mobile-menu" id="mobileMenu">
-    <button class="absolute top-6 right-6 text-lusa-cream text-2xl" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
-    <div class="logo-text text-2xl text-lusa-gold mb-8 tracking-widest">LUSAMADE</div>
-    <a href="#servicos" class="text-lusa-cream text-2xl font-serif font-light tracking-widest" onclick="toggleMenu()">Serviços</a>
-    <a href="#portfolio" class="text-lusa-cream text-2xl font-serif font-light tracking-widest" onclick="toggleMenu()">Portfolio</a>
-    <a href="#sobre" class="text-lusa-cream text-2xl font-serif font-light tracking-widest" onclick="toggleMenu()">Sobre Nós</a>
-    <a href="#processo" class="text-lusa-cream text-2xl font-serif font-light tracking-widest" onclick="toggleMenu()">Processo</a>
-    <a href="#contacto" class="btn-primary mt-4 px-10 py-3 text-sm font-sans font-medium uppercase tracking-widest" onclick="toggleMenu()">Pedir Orçamento</a>
+<!-- ═══════════════════════════════════════════
+     MOBILE MENU
+═══════════════════════════════════════════ -->
+<div class="mob-menu" id="mobMenu">
+  <button onclick="closeMenu()" class="absolute top-5 right-6 text-lusa-warm hover:text-lusa-cream transition-colors" aria-label="Fechar">
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <div class="logo-mark text-2xl text-lusa-gold tracking-widest mb-4">LUSAMADE</div>
+  <a href="#servicos" class="mob-link" onclick="closeMenu()">Serviços</a>
+  <a href="#portfolio" class="mob-link" onclick="closeMenu()">Portfolio</a>
+  <a href="#sobre" class="mob-link" onclick="closeMenu()">Sobre</a>
+  <a href="#processo" class="mob-link" onclick="closeMenu()">Processo</a>
+  <a href="#contacto" class="mob-link" onclick="closeMenu()">Contacto</a>
+  <a href="#contacto" onclick="closeMenu()" class="btn-gold mt-4 text-center" style="min-width:200px">Pedir Orçamento</a>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section id="inicio" class="relative min-h-screen flex items-end pb-16 md:pb-24 overflow-hidden">
+  <div class="absolute inset-0">
+    <img
+      src="https://sspark.genspark.ai/cfimages?u1=FlB2IMwkmJE0f07tU3sGA2JRqKPLr2Y5KOgci0d%2FqXeFJO3AgsIQet3kKMl68pLhbJjEbobNRO9U74oWec3MLQZmQ6BlEmR8vZksgFNYaBCx17jTjqsRKZYlB2wQt8JPNiXdaZW%2B%2BrlFodd6Jdp2j8daNDtJVY0PHoMtx1YBrS2IZqtlzVIUHv7lHpOueFpCyA99cw%3D%3D&u2=YFYVWrIxHQ1m4qXp&width=2560"
+      alt="Cozinha por medida Lusamade"
+      class="hero-img"
+      id="hero-img"
+    >
+    <div class="hero-gradient absolute inset-0"></div>
   </div>
 
-  <!-- HERO -->
-  <section id="home" class="relative min-h-screen flex items-end pb-20 overflow-hidden">
-    <div class="absolute inset-0" id="hero-bg">
-      <img id="hero-img"
-        src="https://sspark.genspark.ai/cfimages?u1=FlB2IMwkmJE0f07tU3sGA2JRqKPLr2Y5KOgci0d%2FqXeFJO3AgsIQet3kKMl68pLhbJjEbobNRO9U74oWec3MLQZmQ6BlEmR8vZksgFNYaBCx17jTjqsRKZYlB2wQt8JPNiXdaZW%2B%2BrlFodd6Jdp2j8daNDtJVY0PHoMtx1YBrS2IZqtlzVIUHv7lHpOueFpCyA99cw%3D%3D&u2=YFYVWrIxHQ1m4qXp&width=2560"
-        alt="Interior design" class="hero-media">
-      <div class="hero-overlay absolute inset-0"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full">
+    <div class="max-w-2xl">
+
+      <div class="flex items-center gap-3 mb-8 fade-up">
+        <span class="gold-bar"></span>
+        <span class="label-tag">Carpintaria & Interiores · Portugal</span>
+      </div>
+
+      <h1 class="hero-title text-[2.8rem] md:text-[4rem] lg:text-[5rem] text-lusa-cream font-medium mb-6 fade-up d1">
+        Carpintaria por medida<br>
+        <span class="hero-accent">com foco no</span><br>
+        detalhe e qualidade
+      </h1>
+
+      <p class="font-sans text-lusa-warm font-light text-base md:text-lg max-w-lg mb-10 leading-relaxed fade-up d2" id="hero-subtitulo">
+        Soluções completas em cozinhas, roupeiros e interiores personalizados — do projeto 3D à instalação final.
+      </p>
+
+      <div class="flex flex-wrap gap-4 fade-up d3">
+        <a href="#contacto" class="btn-gold">Pedir Orçamento</a>
+        <a href="#portfolio" class="btn-ghost">Ver Projetos</a>
+      </div>
+
     </div>
-    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
-      <div class="max-w-3xl">
-        <div class="flex items-center gap-3 mb-6">
-          <div class="gold-line"></div>
-          <span class="text-lusa-gold font-sans text-xs tracking-[0.3em] uppercase">Carpintaria & Interiores</span>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+    <span class="label-tag" style="font-size:9px;color:#b8ad9e">scroll</span>
+    <svg width="14" height="20" fill="none" stroke="#c4973f" stroke-width="1.5" class="animate-bounce">
+      <path d="M7 1v18M1 13l6 6 6-6"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TRUST BAR
+═══════════════════════════════════════════ -->
+<div class="trust-bar py-5">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-0 divide-y sm:divide-y-0 sm:divide-x divide-lusa-gray">
+      <div class="flex items-center gap-3 px-8 text-center sm:text-left">
+        <i class="fas fa-map-marker-alt text-lusa-gold text-sm"></i>
+        <span class="font-sans text-sm text-lusa-warm font-light">Atendimento em todo o país</span>
+      </div>
+      <div class="flex items-center gap-3 px-8 text-center sm:text-left">
+        <i class="fas fa-pencil-ruler text-lusa-gold text-sm"></i>
+        <span class="font-sans text-sm text-lusa-warm font-light">Projetos 100% personalizados</span>
+      </div>
+      <div class="flex items-center gap-3 px-8 text-center sm:text-left">
+        <i class="fas fa-shield-alt text-lusa-gold text-sm"></i>
+        <span class="font-sans text-sm text-lusa-warm font-light">Acompanhamento do início ao fim</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SERVIÇOS
+═══════════════════════════════════════════ -->
+<section id="servicos" class="py-24 md:py-36">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="mb-16 fade-up">
+      <span class="label-tag">O que fazemos</span>
+      <h2 class="font-serif text-4xl md:text-5xl font-medium text-lusa-cream mt-3 mb-4">Serviços</h2>
+      <span class="gold-bar"></span>
+      <p class="font-sans text-lusa-warm font-light mt-5 max-w-lg leading-relaxed">
+        Cada projeto começa com uma conversa. Desenvolvemos soluções à medida das suas necessidades, do esboço ao acabamento.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <!-- Cozinhas -->
+      <div class="svc-card fade-up">
+        <div class="overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80"
+            alt="Cozinha por medida"
+            class="svc-img"
+            onerror="this.parentElement.style.background='#1a1a1a';this.style.display='none'"
+          >
         </div>
-        <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-light text-lusa-cream leading-none mb-6">
-          Transformamos<br><em class="text-lusa-gold" id="hero-titulo">espaços</em> em<br>experiências únicas
-        </h1>
-        <p class="font-sans text-lusa-warm font-light text-base md:text-lg max-w-xl mb-10 leading-relaxed" id="hero-subtitulo">
-          Carpintaria de alta precisão, design de interiores e projetos 3D exclusivos. Criamos ambientes que refletem a sua personalidade em todo o país.
+        <div class="p-7">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 border border-lusa-gold/30 flex items-center justify-center">
+              <i class="fas fa-fire-burner text-lusa-gold text-xs"></i>
+            </div>
+            <h3 class="font-serif text-lg font-medium text-lusa-cream">Cozinhas por Medida</h3>
+          </div>
+          <p class="font-sans text-sm text-lusa-warm font-light leading-relaxed">
+            Cozinhas desenhadas e fabricadas à medida do seu espaço, com materiais duráveis e acabamentos ao detalhe.
+          </p>
+          <a href="#contacto" class="inline-flex items-center gap-2 mt-5 text-lusa-gold font-sans text-xs font-medium uppercase tracking-widest hover:gap-3 transition-all">
+            Saber mais <i class="fas fa-arrow-right text-[10px]"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Roupeiros -->
+      <div class="svc-card fade-up d1">
+        <div class="overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"
+            alt="Roupeiro personalizado"
+            class="svc-img"
+            onerror="this.parentElement.style.background='#1a1a1a';this.style.display='none'"
+          >
+        </div>
+        <div class="p-7">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 border border-lusa-gold/30 flex items-center justify-center">
+              <i class="fas fa-door-open text-lusa-gold text-xs"></i>
+            </div>
+            <h3 class="font-serif text-lg font-medium text-lusa-cream">Roupeiros Personalizados</h3>
+          </div>
+          <p class="font-sans text-sm text-lusa-warm font-light leading-relaxed">
+            Roupeiros e closets concebidos para maximizar o espaço disponível, com organização funcional e visual limpo.
+          </p>
+          <a href="#contacto" class="inline-flex items-center gap-2 mt-5 text-lusa-gold font-sans text-xs font-medium uppercase tracking-widest hover:gap-3 transition-all">
+            Saber mais <i class="fas fa-arrow-right text-[10px]"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobiliário -->
+      <div class="svc-card fade-up d2">
+        <div class="overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80"
+            alt="Mobiliário à medida"
+            class="svc-img"
+            onerror="this.parentElement.style.background='#1a1a1a';this.style.display='none'"
+          >
+        </div>
+        <div class="p-7">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 border border-lusa-gold/30 flex items-center justify-center">
+              <i class="fas fa-couch text-lusa-gold text-xs"></i>
+            </div>
+            <h3 class="font-serif text-lg font-medium text-lusa-cream">Mobiliário à Medida</h3>
+          </div>
+          <p class="font-sans text-sm text-lusa-warm font-light leading-relaxed">
+            Estantes, mesas, aparadores e peças únicas que se encaixam no seu espaço como se sempre lá tivessem estado.
+          </p>
+          <a href="#contacto" class="inline-flex items-center gap-2 mt-5 text-lusa-gold font-sans text-xs font-medium uppercase tracking-widest hover:gap-3 transition-all">
+            Saber mais <i class="fas fa-arrow-right text-[10px]"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Projeto 3D -->
+      <div class="svc-card fade-up d3">
+        <div class="overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=600&q=80"
+            alt="Projeto 3D planeamento"
+            class="svc-img"
+            onerror="this.parentElement.style.background='#1a1a1a';this.style.display='none'"
+          >
+        </div>
+        <div class="p-7">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 border border-lusa-gold/30 flex items-center justify-center">
+              <i class="fas fa-cube text-lusa-gold text-xs"></i>
+            </div>
+            <h3 class="font-serif text-lg font-medium text-lusa-cream">Projetos 3D e Planeamento</h3>
+          </div>
+          <p class="font-sans text-sm text-lusa-warm font-light leading-relaxed">
+            Veja o resultado antes da obra começar. Renderizações realistas para validar cada detalhe antes de fabricar.
+          </p>
+          <a href="#contacto" class="inline-flex items-center gap-2 mt-5 text-lusa-gold font-sans text-xs font-medium uppercase tracking-widest hover:gap-3 transition-all">
+            Saber mais <i class="fas fa-arrow-right text-[10px]"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-line"></div>
+
+<!-- ═══════════════════════════════════════════
+     PORTFOLIO
+═══════════════════════════════════════════ -->
+<section id="portfolio" class="py-24 md:py-36">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16 fade-up">
+      <div>
+        <span class="label-tag">Os nossos trabalhos</span>
+        <h2 class="font-serif text-4xl md:text-5xl font-medium text-lusa-cream mt-3 mb-4">Portfolio</h2>
+        <span class="gold-bar"></span>
+        <p class="font-sans text-lusa-warm font-light mt-5 max-w-md leading-relaxed">
+          Cada projeto começa numa folha em branco e termina numa peça única. Alguns exemplos do nosso trabalho.
         </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="#contacto" class="btn-primary px-10 py-4 text-sm font-sans font-medium uppercase tracking-widest">Pedir Orçamento Grátis</a>
-          <a href="#portfolio" class="btn-outline px-10 py-4 text-sm font-sans font-medium uppercase tracking-widest">Ver Portfolio</a>
+      </div>
+      <a href="#contacto" class="btn-ghost flex-shrink-0 self-start md:self-end">Fale Connosco</a>
+    </div>
+
+    <!-- Portfolio grid dinâmico -->
+    <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 fade-up d1">
+      <!-- Placeholders enquanto carrega -->
+      <div class="port-item" style="height:360px">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#141414,#1e1e1e);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">
+          <i class="fas fa-kitchen-set" style="color:rgba(196,151,63,0.3);font-size:32px"></i>
+          <span style="font-family:'Inter',sans-serif;font-size:12px;color:#3a3a3a;letter-spacing:0.1em;text-transform:uppercase">Cozinha Lisboa · 2024</span>
         </div>
+        <div class="port-overlay">
+          <div><span class="port-cat">Cozinha</span><h3 class="font-serif text-xl text-lusa-cream font-medium mt-2">Cozinha Lisboa</h3><p class="font-sans text-xs text-lusa-warm mt-1">Lisboa · 2024</p></div>
+        </div>
+        <div class="port-ver">Ver Projeto</div>
+      </div>
+      <div class="port-item" style="height:360px">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#111,#191919);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">
+          <i class="fas fa-door-open" style="color:rgba(196,151,63,0.3);font-size:32px"></i>
+          <span style="font-family:'Inter',sans-serif;font-size:12px;color:#3a3a3a;letter-spacing:0.1em;text-transform:uppercase">Roupeiro Porto · 2024</span>
+        </div>
+        <div class="port-overlay">
+          <div><span class="port-cat">Roupeiro</span><h3 class="font-serif text-xl text-lusa-cream font-medium mt-2">Closet Porto</h3><p class="font-sans text-xs text-lusa-warm mt-1">Porto · 2024</p></div>
+        </div>
+        <div class="port-ver">Ver Projeto</div>
+      </div>
+      <div class="port-item" style="height:360px">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#131313,#1c1c1c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">
+          <i class="fas fa-couch" style="color:rgba(196,151,63,0.3);font-size:32px"></i>
+          <span style="font-family:'Inter',sans-serif;font-size:12px;color:#3a3a3a;letter-spacing:0.1em;text-transform:uppercase">Sala Braga · 2024</span>
+        </div>
+        <div class="port-overlay">
+          <div><span class="port-cat">Mobiliário</span><h3 class="font-serif text-xl text-lusa-cream font-medium mt-2">Sala Braga</h3><p class="font-sans text-xs text-lusa-warm mt-1">Braga · 2024</p></div>
+        </div>
+        <div class="port-ver">Ver Projeto</div>
+      </div>
+      <div class="port-item" style="height:280px">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#0e0e0e,#181818);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+          <i class="fas fa-bed" style="color:rgba(196,151,63,0.25);font-size:28px"></i>
+          <span style="font-family:'Inter',sans-serif;font-size:11px;color:#333;letter-spacing:0.1em;text-transform:uppercase">Quarto Cascais</span>
+        </div>
+        <div class="port-overlay">
+          <div><span class="port-cat">Quarto</span><h3 class="font-serif text-lg text-lusa-cream font-medium mt-2">Suite Cascais</h3></div>
+        </div>
+        <div class="port-ver">Ver Projeto</div>
+      </div>
+      <div class="port-item" style="height:280px">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#101010,#1a1a1a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+          <i class="fas fa-briefcase" style="color:rgba(196,151,63,0.25);font-size:28px"></i>
+          <span style="font-family:'Inter',sans-serif;font-size:11px;color:#333;letter-spacing:0.1em;text-transform:uppercase">Escritório Sintra</span>
+        </div>
+        <div class="port-overlay">
+          <div><span class="port-cat">Escritório</span><h3 class="font-serif text-lg text-lusa-cream font-medium mt-2">Home Office Sintra</h3></div>
+        </div>
+        <div class="port-ver">Ver Projeto</div>
+      </div>
+      <div class="port-item" style="height:280px">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#0f0f0f,#191919);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+          <i class="fas fa-sink" style="color:rgba(196,151,63,0.25);font-size:28px"></i>
+          <span style="font-family:'Inter',sans-serif;font-size:11px;color:#333;letter-spacing:0.1em;text-transform:uppercase">Casa de Banho</span>
+        </div>
+        <div class="port-overlay">
+          <div><span class="port-cat">Casa de Banho</span><h3 class="font-serif text-lg text-lusa-cream font-medium mt-2">Monocromo Faro</h3></div>
+        </div>
+        <div class="port-ver">Ver Projeto</div>
       </div>
     </div>
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
-      <span class="text-lusa-warm font-sans text-xs tracking-widest uppercase">Scroll</span>
-      <i class="fas fa-chevron-down text-lusa-gold text-xs"></i>
-    </div>
-  </section>
 
-  <!-- STATS -->
-  <section class="bg-lusa-charcoal border-y border-lusa-gray py-12">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-        <div><div class="font-serif text-5xl font-light stat-number mb-1" id="stat-projetos">100+</div><div class="font-sans text-xs text-lusa-warm tracking-widest uppercase">Projetos Realizados</div></div>
-        <div><div class="font-serif text-5xl font-light stat-number mb-1" id="stat-anos">5+</div><div class="font-sans text-xs text-lusa-warm tracking-widest uppercase">Anos de Experiência</div></div>
-        <div><div class="font-serif text-5xl font-light stat-number mb-1">PT</div><div class="font-sans text-xs text-lusa-warm tracking-widest uppercase">Todo o País</div></div>
-        <div><div class="font-serif text-5xl font-light stat-number mb-1">∞</div><div class="font-sans text-xs text-lusa-warm tracking-widest uppercase">Exclusividade</div></div>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <!-- SERVIÇOS -->
-  <section id="servicos" class="py-24 md:py-32">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="mb-16 animate-fade-up">
-        <div class="flex items-center gap-3 mb-4"><div class="gold-line"></div><span class="text-lusa-gold font-sans text-xs tracking-[0.3em] uppercase">O que fazemos</span></div>
-        <h2 class="font-serif text-4xl md:text-5xl font-light text-lusa-cream">Serviços</h2>
-        <p class="font-sans text-lusa-warm font-light mt-4 max-w-xl">Da conceção ao acabamento, oferecemos soluções integradas para transformar qualquer espaço.</p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="service-card p-8 animate-fade-up">
-          <i class="fas fa-hammer service-icon text-lusa-warm text-2xl mb-6 transition-colors duration-300"></i>
-          <h3 class="font-serif text-xl font-light text-lusa-cream mb-3">Carpintaria</h3>
-          <p class="font-sans text-sm text-lusa-warm font-light leading-relaxed">Móveis e estruturas em madeira feitos à medida, com materiais premium e acabamentos impecáveis.</p>
-          <div class="mt-6 pt-6 border-t border-lusa-gray"><ul class="space-y-2">
-            <li class="font-sans text-xs text-lusa-warm flex items-center gap-2"><i class="fas fa-check text-lusa-gold text-[10px]"></i> Armários e roupeiros</li>
-            <li class="font-sans text-xs text-lusa-warm flex items-center gap-2"><i class="fas fa-check text-lusa-gold text-[10px]"></i> Cozinhas e bancadas</li>
-            <li class="font-sans text-xs text-lusa-warm flex items-center gap-2"><i class="fas fa-check text-lusa-gold text-[10px]"></i> Estantes e mobiliário</li>
-          </ul></div>
-        </div>
-        <div class="service-card p-8 animate-fade-up" style="transition-delay:0.1s">
-          <i class="fas fa-couch service-icon text-lusa-warm text-2xl mb-6 transition-colors duration-300"></i>
-          <h3 class="font-serif text-xl font-light text-lusa-cream mb-3">Design de Interiores</h3>
-          <p class="font-sans text-sm text-lusa-warm font-light leading-relaxed">Conceção de espaços que harmonizam estética, funcionalidade e personalidade.</p>
-          <div class="mt-6 pt-6 border-t border-lusa-gray"><ul class="space-y-2">
-            <li class="font-sans text-xs text-lusa-warm flex items-center gap-2"><i class="fas fa-check text-lusa-gold text-[10px]"></i> Conceito e moodboard</li>
-            <li class="font-sans text-xs text-lusa-warm flex items-center gap-2"><i class="fas fa-check text-lusa-gold text-[10px]"></i> Seleção de materiais</li>
-            <li class="font-sans text-xs text-lusa-warm flex items-center gap-2"><i class="fas fa-check text-lusa-gold text-[10px]"></i> Coordenação de obra</li>
-          </ul></div>
-        </div>
-        <div class="service-card p-8 animate-fade-up" style="transition-delay:0.2s">
-          <i class="fas fa-hard-hat service-icon text-lusa-warm text-2xl mb-6 transition-colors duration-300"></i>
-          <h3 class="font-serif text-xl font-light text-lusa-cream mb-3">Planeamento de Obra</h3>
-          <p class="font-sans text-sm text-lusa-warm font-light leading-relaxed">Gestão e coordenação completa da obra, garantindo qualidade e cumprimento de prazos.</p>
-          <div class="mt-6 pt-6 border-t border-lusa-gray"><ul class="space-y-2">
-            <li class="font-sans text-xs text-lusa-warm flex items-center gap-2"><i class="fas fa-check text-lusa-gold text-[10px]"></i> Orçamentação detalhada</li>
-            <li class="font-sans text-xs text-lusa-warm flex items-center gap-2"><i class="fas fa-check text-lusa-gold text-[10px]"></i> Gestão de fornecedores</li>
-            <li class="font-sans text-xs text-lusa-warm flex items-center gap-2"><i class="fas fa-check text-lusa-gold text-[10px]"></i> Acompanhamento total</li>
-          </ul></div>
-        </div>
-        <div class="service-card p-8 animate-fade-up" style="transition-delay:0.3s">
-          <i class="fas fa-cube service-icon text-lusa-warm text-2xl mb-6 transition-colors duration-300"></i>
-          <h3 class="font-serif text-xl font-light text-lusa-cream mb-3">Projetos 3D</h3>
-          <p class="font-sans text-sm text-lusa-warm font-light leading-relaxed">Visualização realista do seu espaço antes da obra, permitindo ajustes perfeitos.</p>
-          <div class="mt-6 pt-6 border-t border-lusa-gray"><ul class="space-y-2">
-            <li class="font-sans text-xs text-lusa-warm flex items-center gap-2"><i class="fas fa-check text-lusa-gold text-[10px]"></i> Modelação 3D realista</li>
-            <li class="font-sans text-xs text-lusa-warm flex items-center gap-2"><i class="fas fa-check text-lusa-gold text-[10px]"></i> Renders fotorrealistas</li>
-            <li class="font-sans text-xs text-lusa-warm flex items-center gap-2"><i class="fas fa-check text-lusa-gold text-[10px]"></i> Revisões ilimitadas</li>
-          </ul></div>
+<div class="section-line"></div>
+
+<!-- ═══════════════════════════════════════════
+     SOBRE NÓS
+═══════════════════════════════════════════ -->
+<section id="sobre" class="py-24 md:py-36">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 xl:gap-24 items-center">
+
+      <div class="fade-up">
+        <div class="about-img-frame">
+          <img
+            src="https://sspark.genspark.ai/cfimages?u1=YmY80PeXz1%2Bhasv%2FQPL%2BY%2BgAGk57KMY3LhAmeyWm0J0FI%2BnN9%2FfamLLEP7G6IPX7YgAJ%2FOVQpojabGguEVpkJvxLkCEDl3Ao53GvCrb2phxaPqnFaiIqpWQ%2BsLOvYhlE%2F5dwofT%2F2yKjBtSgWhGLMurLI%2FqbA41esepzxl90HxTeWW%2FtjQOChjTODAs7kKPBQAtjhqer2T1IA%2FmOhNEFjk7cMawc3x50bj8O12wyXGtqcmdcU%2Fw5iHzzx3TWcRfCJ4VjlrVxBAHj%2FeT%2BYG%2FeK%2B026RaxwY%2BXHtcfUDc%3D&u2=PrHF1ho1rwMXFMqu&width=2560"
+            alt="Equipa Lusamade carpintaria"
+            class="w-full aspect-[4/5] object-cover"
+          >
         </div>
       </div>
-    </div>
-  </section>
 
-  <div class="section-divider"></div>
+      <div class="fade-up d1">
+        <span class="label-tag">Quem somos</span>
+        <h2 class="font-serif text-4xl md:text-5xl font-medium text-lusa-cream mt-3 mb-2">
+          Feito com rigor.<br>
+          <em class="text-lusa-gold">Entregue com cuidado.</em>
+        </h2>
+        <span class="gold-bar mt-4 mb-6 block"></span>
 
-  <!-- PORTFOLIO -->
-  <section id="portfolio" class="py-24 md:py-32">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="mb-16 animate-fade-up">
-        <div class="flex items-center gap-3 mb-4"><div class="gold-line"></div><span class="text-lusa-gold font-sans text-xs tracking-[0.3em] uppercase">Os nossos trabalhos</span></div>
-        <h2 class="font-serif text-4xl md:text-5xl font-light text-lusa-cream">Portfolio</h2>
-        <p class="font-sans text-lusa-warm font-light mt-4 max-w-xl">Cada projeto é único. Conheça alguns dos espaços que transformámos.</p>
-      </div>
-      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 animate-fade-up">
-        <div class="col-span-full flex items-center justify-center py-16">
-          <div class="text-lusa-warm font-sans text-sm"><i class="fas fa-spinner fa-spin mr-2"></i>A carregar projetos...</div>
-        </div>
-      </div>
-      <div class="text-center mt-12">
-        <a href="#contacto" class="btn-outline px-10 py-4 text-xs font-sans font-medium uppercase tracking-widest inline-block">Fale connosco para ver mais projetos</a>
-      </div>
-    </div>
-  </section>
+        <p class="font-sans text-lusa-warm font-light leading-relaxed mb-5 text-[15px]" id="sobre-texto1">
+          A Lusamade surgiu de uma convicção simples: a madeira trabalhada à mão, com paciência e técnica, resulta em peças que duram décadas. Não fazemos carpintaria de série — cada projeto é concebido de raiz para o espaço e para a pessoa que o vai habitar.
+        </p>
+        <p class="font-sans text-lusa-warm font-light leading-relaxed mb-10 text-[15px]" id="sobre-texto2">
+          Trabalhamos em todo o país, sempre com o mesmo método: ouvir primeiro, projetar depois, executar com rigor. Do primeiro esboço à última visita de acompanhamento, estamos presentes.
+        </p>
 
-  <div class="section-divider"></div>
-
-  <!-- SOBRE NÓS -->
-  <section id="sobre" class="py-24 md:py-32">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        <div class="animate-fade-up">
-          <div class="relative">
-            <img id="sobre-img"
-              src="https://sspark.genspark.ai/cfimages?u1=YmY80PeXz1%2Bhasv%2FQPL%2BY%2BgAGk57KMY3LhAmeyWm0J0FI%2BnN9%2FfamLLEP7G6IPX7YgAJ%2FOVQpojabGguEVpkJvxLkCEDl3Ao53GvCrb2phxaPqnFaiIqpWQ%2BsLOvYhlE%2F5dwofT%2F2yKjBtSgWhGLMurLI%2FqbA41esepzxl90HxTeWW%2FtjQOChjTODAs7kKPBQAtjhqer2T1IA%2FmOhNEFjk7cMawc3x50bj8O12wyXGtqcmdcU%2Fw5iHzzx3TWcRfCJ4VjlrVxBAHj%2FeT%2BYG%2FeK%2B026RaxwY%2BXHtcfUDc%3D&u2=PrHF1ho1rwMXFMqu&width=2560"
-              alt="Lusamade equipa" class="w-full aspect-square object-cover">
-            <div class="absolute -bottom-4 -right-4 w-32 h-32 border border-lusa-gold opacity-30"></div>
-            <div class="absolute -top-4 -left-4 w-32 h-32 border border-lusa-gold opacity-30"></div>
+        <div class="grid grid-cols-2 gap-4 mb-10">
+          <div class="bg-lusa-charcoal border border-lusa-gray p-5 hover:border-lusa-gold/30 transition-colors duration-300">
+            <i class="fas fa-medal text-lusa-gold text-lg mb-3 block"></i>
+            <h4 class="font-serif text-lusa-cream font-medium text-sm mb-1">Materiais premium</h4>
+            <p class="font-sans text-xs text-lusa-muted leading-relaxed">Só usamos materiais de qualidade comprovada, selecionados ao pormenor</p>
+          </div>
+          <div class="bg-lusa-charcoal border border-lusa-gray p-5 hover:border-lusa-gold/30 transition-colors duration-300">
+            <i class="fas fa-map-marker-alt text-lusa-gold text-lg mb-3 block"></i>
+            <h4 class="font-serif text-lusa-cream font-medium text-sm mb-1">Todo o país</h4>
+            <p class="font-sans text-xs text-lusa-muted leading-relaxed">Deslocamo-nos a qualquer ponto de Portugal para o seu projeto</p>
+          </div>
+          <div class="bg-lusa-charcoal border border-lusa-gray p-5 hover:border-lusa-gold/30 transition-colors duration-300">
+            <i class="fas fa-pencil-ruler text-lusa-gold text-lg mb-3 block"></i>
+            <h4 class="font-serif text-lusa-cream font-medium text-sm mb-1">100% personalizado</h4>
+            <p class="font-sans text-xs text-lusa-muted leading-relaxed">Sem catálogos, sem peças standard. Tudo de raiz para si</p>
+          </div>
+          <div class="bg-lusa-charcoal border border-lusa-gray p-5 hover:border-lusa-gold/30 transition-colors duration-300">
+            <i class="fas fa-shield-alt text-lusa-gold text-lg mb-3 block"></i>
+            <h4 class="font-serif text-lusa-cream font-medium text-sm mb-1">Garantia de qualidade</h4>
+            <p class="font-sans text-xs text-lusa-muted leading-relaxed">Acompanhamento pós-entrega e garantia total na execução</p>
           </div>
         </div>
-        <div class="animate-fade-up">
-          <div class="flex items-center gap-3 mb-6"><div class="gold-line"></div><span class="text-lusa-gold font-sans text-xs tracking-[0.3em] uppercase">Quem somos</span></div>
-          <h2 class="font-serif text-4xl md:text-5xl font-light text-lusa-cream mb-6">Dedicados à arte<br>de criar <em class="text-lusa-gold">espaços</em></h2>
-          <p class="font-sans text-lusa-warm font-light leading-relaxed mb-6" id="sobre-texto1">A Lusamade nasceu da paixão pela carpintaria de qualidade e pelo design de interiores sofisticado.</p>
-          <p class="font-sans text-lusa-warm font-light leading-relaxed mb-8" id="sobre-texto2">Trabalhamos com os melhores materiais garantindo acabamentos perfeitos em todo o território nacional.</p>
-          <div class="grid grid-cols-2 gap-6 mb-8">
-            <div class="bg-lusa-charcoal border border-lusa-gray p-5"><i class="fas fa-medal text-lusa-gold text-xl mb-3"></i><h4 class="font-serif text-lusa-cream font-light mb-1">Qualidade Garantida</h4><p class="font-sans text-xs text-lusa-warm">Materiais premium selecionados ao pormenor</p></div>
-            <div class="bg-lusa-charcoal border border-lusa-gray p-5"><i class="fas fa-map-marker-alt text-lusa-gold text-xl mb-3"></i><h4 class="font-serif text-lusa-cream font-light mb-1">Todo o País</h4><p class="font-sans text-xs text-lusa-warm">Projetos exclusivos em Portugal</p></div>
-            <div class="bg-lusa-charcoal border border-lusa-gray p-5"><i class="fas fa-pencil-ruler text-lusa-gold text-xl mb-3"></i><h4 class="font-serif text-lusa-cream font-light mb-1">100% à Medida</h4><p class="font-sans text-xs text-lusa-warm">Cada projeto é único e personalizado</p></div>
-            <div class="bg-lusa-charcoal border border-lusa-gray p-5"><i class="fas fa-clock text-lusa-gold text-xl mb-3"></i><h4 class="font-serif text-lusa-cream font-light mb-1">Prazos Cumpridos</h4><p class="font-sans text-xs text-lusa-warm">Entrega rigorosa e profissional</p></div>
+
+        <a href="#contacto" class="btn-gold">Iniciar o meu Projeto</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     STATS
+═══════════════════════════════════════════ -->
+<div class="bg-lusa-charcoal border-y border-lusa-gray py-12 md:py-16">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+      <div class="fade-up">
+        <div class="stat-num text-5xl md:text-6xl font-light mb-2" id="stat-projetos">100+</div>
+        <div class="label-tag" style="color:#7a7269">Projetos realizados</div>
+      </div>
+      <div class="fade-up d1">
+        <div class="stat-num text-5xl md:text-6xl font-light mb-2" id="stat-anos">5+</div>
+        <div class="label-tag" style="color:#7a7269">Anos de experiência</div>
+      </div>
+      <div class="fade-up d2">
+        <div class="stat-num text-5xl md:text-6xl font-light mb-2">PT</div>
+        <div class="label-tag" style="color:#7a7269">Cobertura nacional</div>
+      </div>
+      <div class="fade-up d3">
+        <div class="stat-num text-5xl md:text-6xl font-light mb-2">24h</div>
+        <div class="label-tag" style="color:#7a7269">Resposta garantida</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-line"></div>
+
+<!-- ═══════════════════════════════════════════
+     PROCESSO
+═══════════════════════════════════════════ -->
+<section id="processo" class="py-24 md:py-36">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="text-center mb-16 fade-up">
+      <span class="label-tag">Como trabalhamos</span>
+      <h2 class="font-serif text-4xl md:text-5xl font-medium text-lusa-cream mt-3 mb-4">Do Contacto<br><em class="text-lusa-gold">à Instalação</em></h2>
+      <span class="gold-bar"></span>
+      <p class="font-sans text-lusa-warm font-light mt-5 max-w-lg mx-auto leading-relaxed">
+        Um processo claro e transparente para que saiba sempre em que fase está o seu projeto.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <div class="proc-card fade-up">
+        <span class="proc-number">01</span>
+        <div class="proc-icon">
+          <i class="fas fa-phone-alt text-sm"></i>
+        </div>
+        <h3 class="font-serif text-lg font-medium text-lusa-cream mb-3">Pedido de Contacto</h3>
+        <p class="font-sans text-sm text-lusa-muted font-light leading-relaxed">
+          Preenche o formulário ou liga-nos. Respondemos em menos de 24 horas para marcar uma reunião sem compromisso.
+        </p>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid #1e1e1e;">
+          <span class="font-sans text-xs text-lusa-gold" style="letter-spacing:0.1em">RESPOSTA EM 24H</span>
+        </div>
+      </div>
+
+      <div class="proc-card fade-up d1">
+        <span class="proc-number">02</span>
+        <div class="proc-icon">
+          <i class="fas fa-file-invoice text-sm"></i>
+        </div>
+        <h3 class="font-serif text-lg font-medium text-lusa-cream mb-3">Análise e Orçamento</h3>
+        <p class="font-sans text-sm text-lusa-muted font-light leading-relaxed">
+          Visitamos o espaço, analisamos as necessidades e apresentamos um orçamento detalhado e transparente, sem surpresas.
+        </p>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid #1e1e1e;">
+          <span class="font-sans text-xs text-lusa-gold" style="letter-spacing:0.1em">ORÇAMENTO GRATUITO</span>
+        </div>
+      </div>
+
+      <div class="proc-card fade-up d2">
+        <span class="proc-number">03</span>
+        <div class="proc-icon">
+          <i class="fas fa-cube text-sm"></i>
+        </div>
+        <h3 class="font-serif text-lg font-medium text-lusa-cream mb-3">Projeto 3D</h3>
+        <p class="font-sans text-sm text-lusa-muted font-light leading-relaxed">
+          Desenvolvemos uma renderização 3D do resultado final. Ajustamos materiais, cores e dimensões até que a visualização corresponda ao que imagina.
+        </p>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid #1e1e1e;">
+          <span class="font-sans text-xs text-lusa-gold" style="letter-spacing:0.1em">REVISÕES ILIMITADAS</span>
+        </div>
+      </div>
+
+      <div class="proc-card fade-up d3">
+        <span class="proc-number">04</span>
+        <div class="proc-icon">
+          <i class="fas fa-hammer text-sm"></i>
+        </div>
+        <h3 class="font-serif text-lg font-medium text-lusa-cream mb-3">Produção e Instalação</h3>
+        <p class="font-sans text-sm text-lusa-muted font-light leading-relaxed">
+          Fabricamos em oficina com materiais premium e instalamos com a precisão que o projeto exige. Entrega dentro do prazo acordado.
+        </p>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid #1e1e1e;">
+          <span class="font-sans text-xs text-lusa-gold" style="letter-spacing:0.1em">GARANTIA INCLUÍDA</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-14 fade-up">
+      <a href="#contacto" class="btn-gold">Começar agora</a>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-line"></div>
+
+<!-- ═══════════════════════════════════════════
+     TESTEMUNHOS
+═══════════════════════════════════════════ -->
+<section class="py-24 md:py-36 bg-lusa-charcoal">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="text-center mb-16 fade-up">
+      <span class="label-tag">O que dizem de nós</span>
+      <h2 class="font-serif text-4xl md:text-5xl font-medium text-lusa-cream mt-3 mb-4">Testemunhos</h2>
+      <span class="gold-bar"></span>
+    </div>
+
+    <div id="testemunhos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 fade-up d1">
+      <!-- Default testimonilas se não houver na BD -->
+      <div class="test-card p-8">
+        <span class="test-quote">"</span>
+        <p class="font-serif text-lusa-cream font-light italic text-lg leading-relaxed mb-6">Resultado exactamente igual ao projeto 3D. Cozinha impecável, prazos cumpridos e equipa muito profissional. Recomendo sem hesitar.</p>
+        <div class="flex items-center gap-3 mt-auto">
+          <div class="w-10 h-10 bg-lusa-gold flex items-center justify-center text-lusa-dark font-serif font-semibold text-sm flex-shrink-0">M</div>
+          <div>
+            <div class="font-sans text-sm text-lusa-cream font-medium">Margarida S.</div>
+            <div class="font-sans text-xs text-lusa-muted">Lisboa · Cozinha por medida</div>
           </div>
-          <a href="#contacto" class="btn-primary px-10 py-4 text-xs font-sans font-medium uppercase tracking-widest inline-block">Fale connosco</a>
+          <div class="ml-auto flex gap-0.5">
+            <i class="fas fa-star text-lusa-gold text-xs"></i><i class="fas fa-star text-lusa-gold text-xs"></i><i class="fas fa-star text-lusa-gold text-xs"></i><i class="fas fa-star text-lusa-gold text-xs"></i><i class="fas fa-star text-lusa-gold text-xs"></i>
+          </div>
+        </div>
+      </div>
+      <div class="test-card p-8">
+        <span class="test-quote">"</span>
+        <p class="font-serif text-lusa-cream font-light italic text-lg leading-relaxed mb-6">Fizemos um closet completo no quarto. Aproveitaram cada centímetro e o acabamento é de outra qualidade. Ficámos muito satisfeitos.</p>
+        <div class="flex items-center gap-3 mt-auto">
+          <div class="w-10 h-10 bg-lusa-gold flex items-center justify-center text-lusa-dark font-serif font-semibold text-sm flex-shrink-0">R</div>
+          <div>
+            <div class="font-sans text-sm text-lusa-cream font-medium">Ricardo F.</div>
+            <div class="font-sans text-xs text-lusa-muted">Porto · Roupeiro personalizado</div>
+          </div>
+          <div class="ml-auto flex gap-0.5">
+            <i class="fas fa-star text-lusa-gold text-xs"></i><i class="fas fa-star text-lusa-gold text-xs"></i><i class="fas fa-star text-lusa-gold text-xs"></i><i class="fas fa-star text-lusa-gold text-xs"></i><i class="fas fa-star text-lusa-gold text-xs"></i>
+          </div>
+        </div>
+      </div>
+      <div class="test-card p-8">
+        <span class="test-quote">"</span>
+        <p class="font-serif text-lusa-cream font-light italic text-lg leading-relaxed mb-6">Desde o primeiro contacto até à instalação, tudo muito organizado. O projeto 3D ajudou muito a perceber o resultado final antes de decidir.</p>
+        <div class="flex items-center gap-3 mt-auto">
+          <div class="w-10 h-10 bg-lusa-gold flex items-center justify-center text-lusa-dark font-serif font-semibold text-sm flex-shrink-0">A</div>
+          <div>
+            <div class="font-sans text-sm text-lusa-cream font-medium">Ana C.</div>
+            <div class="font-sans text-xs text-lusa-muted">Braga · Mobiliário sala</div>
+          </div>
+          <div class="ml-auto flex gap-0.5">
+            <i class="fas fa-star text-lusa-gold text-xs"></i><i class="fas fa-star text-lusa-gold text-xs"></i><i class="fas fa-star text-lusa-gold text-xs"></i><i class="fas fa-star text-lusa-gold text-xs"></i><i class="fas fa-star text-lusa-gold text-xs"></i>
+          </div>
         </div>
       </div>
     </div>
-  </section>
 
-  <div class="section-divider"></div>
+  </div>
+</section>
 
-  <!-- PROCESSO -->
-  <section id="processo" class="py-24 md:py-32 bg-lusa-charcoal">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center mb-16 animate-fade-up">
-        <div class="flex items-center justify-center gap-3 mb-4"><div class="gold-line"></div><span class="text-lusa-gold font-sans text-xs tracking-[0.3em] uppercase">Como trabalhamos</span><div class="gold-line"></div></div>
-        <h2 class="font-serif text-4xl md:text-5xl font-light text-lusa-cream">Processo</h2>
-        <p class="font-sans text-lusa-warm font-light mt-4 max-w-xl mx-auto">Um método claro e transparente, do primeiro contacto à entrega final.</p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 animate-fade-up">
-        <div class="text-center"><div class="w-12 h-12 rounded-full border border-lusa-gold flex items-center justify-center mx-auto mb-4 text-lusa-gold font-serif text-xl">1</div><h3 class="font-serif text-xl font-light text-lusa-cream mb-3">Contacto Inicial</h3><p class="font-sans text-sm text-lusa-warm font-light leading-relaxed">Reunião presencial ou online para entender as suas necessidades e visão para o espaço.</p></div>
-        <div class="text-center"><div class="w-12 h-12 rounded-full border border-lusa-gold flex items-center justify-center mx-auto mb-4 text-lusa-gold font-serif text-xl">2</div><h3 class="font-serif text-xl font-light text-lusa-cream mb-3">Proposta 3D</h3><p class="font-sans text-sm text-lusa-warm font-light leading-relaxed">Criamos uma visualização 3D realista do seu espaço transformado, com materiais e acabamentos reais.</p></div>
-        <div class="text-center"><div class="w-12 h-12 rounded-full border border-lusa-gold flex items-center justify-center mx-auto mb-4 text-lusa-gold font-serif text-xl">3</div><h3 class="font-serif text-xl font-light text-lusa-cream mb-3">Execução</h3><p class="font-sans text-sm text-lusa-warm font-light leading-relaxed">A nossa equipa executa o projeto com os melhores materiais, com rigor e atenção ao detalhe.</p></div>
-        <div class="text-center"><div class="w-12 h-12 rounded-full border border-lusa-gold flex items-center justify-center mx-auto mb-4 text-lusa-gold font-serif text-xl">4</div><h3 class="font-serif text-xl font-light text-lusa-cream mb-3">Entrega Final</h3><p class="font-sans text-sm text-lusa-warm font-light leading-relaxed">Entrega do espaço concluído com acompanhamento pós-obra e garantia de qualidade.</p></div>
-      </div>
-    </div>
-  </section>
+<!-- ═══════════════════════════════════════════
+     CONTACTO
+═══════════════════════════════════════════ -->
+<section id="contacto" class="py-24 md:py-36">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
 
-  <!-- TESTEMUNHOS -->
-  <section class="py-24 md:py-32">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center mb-16 animate-fade-up">
-        <div class="flex items-center justify-center gap-3 mb-4"><div class="gold-line"></div><span class="text-lusa-gold font-sans text-xs tracking-[0.3em] uppercase">O que dizem de nós</span><div class="gold-line"></div></div>
-        <h2 class="font-serif text-4xl md:text-5xl font-light text-lusa-cream">Testemunhos</h2>
-      </div>
-      <div id="testemunhos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 animate-fade-up">
-        <div class="col-span-full text-center py-8"><i class="fas fa-spinner fa-spin text-lusa-warm mr-2"></i><span class="text-lusa-warm font-sans text-sm">A carregar...</span></div>
-      </div>
-    </div>
-  </section>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 xl:gap-24">
 
-  <div class="section-divider"></div>
+      <!-- Left: Info -->
+      <div class="fade-up">
+        <span class="label-tag">Fale connosco</span>
+        <h2 class="font-serif text-4xl md:text-5xl font-medium text-lusa-cream mt-3 mb-4">
+          Solicitar<br>
+          <em class="text-lusa-gold">Orçamento</em>
+        </h2>
+        <span class="gold-bar mb-6 block"></span>
 
-  <!-- CONTACTO -->
-  <section id="contacto" class="py-24 md:py-32 bg-lusa-charcoal">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-        <div class="animate-fade-up">
-          <div class="flex items-center gap-3 mb-6"><div class="gold-line"></div><span class="text-lusa-gold font-sans text-xs tracking-[0.3em] uppercase">Fale connosco</span></div>
-          <h2 class="font-serif text-4xl md:text-5xl font-light text-lusa-cream mb-6">Comece o seu<br><em class="text-lusa-gold">projeto</em> hoje</h2>
-          <p class="font-sans text-lusa-warm font-light leading-relaxed mb-10">Transforme o seu espaço numa experiência única. Peça o seu orçamento gratuito e sem compromisso. Respondemos em menos de 24 horas.</p>
-          <div class="space-y-6">
-            <div class="flex items-center gap-4">
-              <div class="w-10 h-10 border border-lusa-gold flex items-center justify-center flex-shrink-0"><i class="fas fa-phone text-lusa-gold text-sm"></i></div>
-              <div><div class="font-sans text-xs text-lusa-warm uppercase tracking-widest mb-1">Telefone</div><a id="contact-phone" href="#" class="font-serif text-lusa-cream text-lg hover:text-lusa-gold transition-colors">+351 910 000 000</a></div>
-            </div>
-            <div class="flex items-center gap-4">
-              <div class="w-10 h-10 border border-lusa-gold flex items-center justify-center flex-shrink-0"><i class="fab fa-instagram text-lusa-gold text-sm"></i></div>
-              <div><div class="font-sans text-xs text-lusa-warm uppercase tracking-widest mb-1">Instagram</div><a id="contact-instagram" href="#" target="_blank" class="font-serif text-lusa-cream text-lg hover:text-lusa-gold transition-colors">@lusamade.interiores</a></div>
-            </div>
-            <div class="flex items-center gap-4">
-              <div class="w-10 h-10 border border-lusa-gold flex items-center justify-center flex-shrink-0"><i class="fas fa-envelope text-lusa-gold text-sm"></i></div>
-              <div><div class="font-sans text-xs text-lusa-warm uppercase tracking-widest mb-1">Email</div><a id="contact-email" href="#" class="font-serif text-lusa-cream text-lg hover:text-lusa-gold transition-colors">geral@lusamade.pt</a></div>
-            </div>
-            <div class="flex items-center gap-4">
-              <div class="w-10 h-10 border border-lusa-gold flex items-center justify-center flex-shrink-0"><i class="fab fa-whatsapp text-lusa-gold text-sm"></i></div>
-              <div><div class="font-sans text-xs text-lusa-warm uppercase tracking-widest mb-1">WhatsApp</div><a id="contact-whatsapp" href="#" target="_blank" class="font-serif text-lusa-cream text-lg hover:text-lusa-gold transition-colors">Enviar mensagem</a></div>
-            </div>
-          </div>
+        <p class="font-sans text-lusa-warm font-light leading-relaxed mb-8 text-[15px]">
+          Diga-nos o que tem em mente. Analisamos o projeto, visitamos o espaço e enviamos um orçamento claro, sem letras pequenas.
+        </p>
+
+        <!-- Trust message -->
+        <div class="inline-flex items-center gap-3 mb-10 bg-lusa-charcoal border border-lusa-gray px-5 py-3">
+          <i class="fas fa-clock text-lusa-gold text-sm"></i>
+          <span class="font-sans text-sm text-lusa-warm">Respondemos em até <strong class="text-lusa-cream">24 horas</strong></span>
         </div>
-        <div class="animate-fade-up">
-          <form id="contactForm" class="space-y-5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div><label class="font-sans text-xs text-lusa-warm uppercase tracking-widest mb-2 block">Nome *</label><input type="text" id="f-nome" required placeholder="O seu nome" class="form-input w-full px-4 py-3 text-sm font-sans"></div>
-              <div><label class="font-sans text-xs text-lusa-warm uppercase tracking-widest mb-2 block">Telefone</label><input type="tel" id="f-telefone" placeholder="+351 9XX XXX XXX" class="form-input w-full px-4 py-3 text-sm font-sans"></div>
-            </div>
-            <div><label class="font-sans text-xs text-lusa-warm uppercase tracking-widest mb-2 block">Email *</label><input type="email" id="f-email" required placeholder="email@exemplo.pt" class="form-input w-full px-4 py-3 text-sm font-sans"></div>
-            <div><label class="font-sans text-xs text-lusa-warm uppercase tracking-widest mb-2 block">Serviço</label>
-              <select id="f-servico" class="form-input w-full px-4 py-3 text-sm font-sans">
-                <option value="">Selecionar...</option>
-                <option value="carpintaria">Carpintaria</option>
-                <option value="interiores">Design de Interiores</option>
-                <option value="obra">Planeamento de Obra</option>
-                <option value="3d">Projeto 3D</option>
-                <option value="completo">Projeto Completo</option>
-              </select>
-            </div>
-            <div><label class="font-sans text-xs text-lusa-warm uppercase tracking-widest mb-2 block">Mensagem *</label><textarea id="f-mensagem" required rows="5" placeholder="Descreva o seu projeto..." class="form-input w-full px-4 py-3 text-sm font-sans resize-none"></textarea></div>
-            <button type="submit" class="btn-primary w-full py-4 text-sm font-sans font-medium uppercase tracking-widest"><span id="btnText">Enviar Pedido de Orçamento</span></button>
-          </form>
-          <div id="successMsg" class="hidden mt-6 p-6 border border-lusa-gold bg-lusa-gold/10 text-center">
-            <i class="fas fa-check-circle text-lusa-gold text-3xl mb-3"></i>
-            <p class="font-serif text-lusa-cream text-xl font-light mb-2">Mensagem enviada!</p>
-            <p class="font-sans text-sm text-lusa-warm">Entraremos em contacto em menos de 24 horas.</p>
-          </div>
-          <div id="errorMsg" class="hidden mt-4 p-4 border border-red-800 bg-red-900/20 text-center">
-            <p class="font-sans text-sm text-red-400">Erro ao enviar. Tente novamente ou contacte-nos diretamente.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- FOOTER -->
-  <footer class="bg-lusa-dark border-t border-lusa-gray py-12">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+        <!-- Contacts -->
         <div>
-          <div class="logo-text text-2xl text-lusa-cream tracking-widest mb-4">LM <span class="text-lusa-gold">LUSAMADE</span></div>
-          <p class="font-sans text-sm text-lusa-warm font-light leading-relaxed max-w-xs">Carpintaria · Interiores · Planeamento de Obra · Projetos 3D</p>
-          <p class="font-serif italic text-lusa-gold mt-4 text-sm">"Transformamos espaços em experiências únicas"</p>
+          <div class="contact-info-row">
+            <div class="contact-icon"><i class="fas fa-phone-alt text-sm"></i></div>
+            <div>
+              <div class="label-tag" style="font-size:9px;margin-bottom:4px">Telefone</div>
+              <a id="contact-phone" href="tel:+351910000000" class="font-serif text-lusa-cream text-base hover:text-lusa-gold transition-colors">+351 910 000 000</a>
+            </div>
+          </div>
+          <div class="contact-info-row">
+            <div class="contact-icon"><i class="fas fa-envelope text-sm"></i></div>
+            <div>
+              <div class="label-tag" style="font-size:9px;margin-bottom:4px">Email</div>
+              <a id="contact-email" href="mailto:geral@lusamade.pt" class="font-serif text-lusa-cream text-base hover:text-lusa-gold transition-colors">geral@lusamade.pt</a>
+            </div>
+          </div>
+          <div class="contact-info-row">
+            <div class="contact-icon"><i class="fab fa-whatsapp text-sm"></i></div>
+            <div>
+              <div class="label-tag" style="font-size:9px;margin-bottom:4px">WhatsApp</div>
+              <a id="contact-whatsapp" href="#" target="_blank" class="font-serif text-lusa-cream text-base hover:text-lusa-gold transition-colors">Enviar mensagem</a>
+            </div>
+          </div>
+          <div class="contact-info-row" style="border-bottom:none">
+            <div class="contact-icon"><i class="fab fa-instagram text-sm"></i></div>
+            <div>
+              <div class="label-tag" style="font-size:9px;margin-bottom:4px">Instagram</div>
+              <a id="contact-instagram" href="#" target="_blank" class="font-serif text-lusa-cream text-base hover:text-lusa-gold transition-colors">@lusamade.interiores</a>
+            </div>
+          </div>
         </div>
-        <div>
-          <div class="font-sans text-xs text-lusa-warm uppercase tracking-widest mb-4">Navegação</div>
-          <ul class="space-y-2">
-            <li><a href="#servicos" class="font-sans text-sm text-lusa-warm hover:text-lusa-gold transition-colors">Serviços</a></li>
-            <li><a href="#portfolio" class="font-sans text-sm text-lusa-warm hover:text-lusa-gold transition-colors">Portfolio</a></li>
-            <li><a href="#sobre" class="font-sans text-sm text-lusa-warm hover:text-lusa-gold transition-colors">Sobre Nós</a></li>
-            <li><a href="#processo" class="font-sans text-sm text-lusa-warm hover:text-lusa-gold transition-colors">Processo</a></li>
-            <li><a href="#contacto" class="font-sans text-sm text-lusa-warm hover:text-lusa-gold transition-colors">Contacto</a></li>
-          </ul>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="fade-up d1">
+        <form id="contactForm" class="space-y-5">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="f-label">Nome <span class="f-required">*</span></label>
+              <input type="text" id="f-nome" required placeholder="O seu nome" class="f-input">
+            </div>
+            <div>
+              <label class="f-label">Telefone <span class="f-required">*</span></label>
+              <input type="tel" id="f-telefone" required placeholder="+351 9XX XXX XXX" class="f-input">
+            </div>
+          </div>
+
+          <div>
+            <label class="f-label">Email <span class="f-required">*</span></label>
+            <input type="email" id="f-email" required placeholder="email@exemplo.pt" class="f-input">
+          </div>
+
+          <div>
+            <label class="f-label">Tipo de Projeto</label>
+            <select id="f-servico" class="f-input">
+              <option value="">Selecionar tipo de projeto...</option>
+              <option value="cozinha">Cozinha por medida</option>
+              <option value="roupeiro">Roupeiro / Closet</option>
+              <option value="mobiliario">Mobiliário à medida</option>
+              <option value="interiores">Design de interiores</option>
+              <option value="3d">Projeto 3D</option>
+              <option value="completo">Projeto completo</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="f-label">Mensagem <span class="f-required">*</span></label>
+            <textarea id="f-mensagem" required rows="5" placeholder="Descreva brevemente o seu projeto, espaço e o que pretende..." class="f-input resize-none"></textarea>
+          </div>
+
+          <button type="submit" class="btn-gold w-full py-4 text-center" style="letter-spacing:0.15em">
+            <span id="btnText">
+              <i class="fas fa-paper-plane mr-2 text-xs"></i>
+              Solicitar Orçamento
+            </span>
+          </button>
+
+          <p class="font-sans text-xs text-lusa-muted text-center">
+            <i class="fas fa-lock mr-1"></i> Os seus dados são confidenciais e nunca partilhados com terceiros.
+          </p>
+
+        </form>
+
+        <div id="successMsg" class="hidden mt-6 p-8 border border-lusa-gold bg-lusa-gold/5 text-center">
+          <div class="w-14 h-14 bg-lusa-gold/10 border border-lusa-gold/30 flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-check text-lusa-gold text-lg"></i>
+          </div>
+          <h3 class="font-serif text-lusa-cream text-2xl font-medium mb-2">Mensagem enviada!</h3>
+          <p class="font-sans text-sm text-lusa-warm">Entraremos em contacto em <strong class="text-lusa-cream">menos de 24 horas</strong>.</p>
         </div>
-        <div>
-          <div class="font-sans text-xs text-lusa-warm uppercase tracking-widest mb-4">Seguir</div>
-          <a id="footer-instagram" href="#" target="_blank" class="flex items-center gap-3 group mb-4">
-            <div class="w-10 h-10 border border-lusa-gray group-hover:border-lusa-gold flex items-center justify-center transition-colors"><i class="fab fa-instagram text-lusa-warm group-hover:text-lusa-gold transition-colors"></i></div>
-            <span class="font-sans text-sm text-lusa-warm group-hover:text-lusa-gold transition-colors">@lusamade.interiores</span>
+
+        <div id="errorMsg" class="hidden mt-4 p-4 border border-red-900/50 bg-red-900/10 text-center">
+          <p class="font-sans text-sm text-red-400"><i class="fas fa-exclamation-triangle mr-2"></i>Erro ao enviar. Tente novamente ou contacte-nos diretamente.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer class="bg-lusa-charcoal border-t border-lusa-gray">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+
+      <div>
+        <div class="footer-logo text-lusa-cream tracking-[0.2em] mb-4">
+          LM <span class="text-lusa-gold font-light">LUSAMADE</span>
+        </div>
+        <p class="font-sans text-sm text-lusa-muted font-light leading-relaxed max-w-xs">
+          Carpintaria por medida · Design de Interiores · Projetos 3D · Instalação
+        </p>
+        <div class="flex items-center gap-3 mt-5">
+          <a id="footer-instagram" href="#" target="_blank" class="w-9 h-9 border border-lusa-gray hover:border-lusa-gold flex items-center justify-center text-lusa-muted hover:text-lusa-gold transition-all duration-300">
+            <i class="fab fa-instagram text-sm"></i>
           </a>
-          <a id="footer-whatsapp" href="#" target="_blank" class="flex items-center gap-3 group">
-            <div class="w-10 h-10 border border-lusa-gray group-hover:border-lusa-gold flex items-center justify-center transition-colors"><i class="fab fa-whatsapp text-lusa-warm group-hover:text-lusa-gold transition-colors"></i></div>
-            <span class="font-sans text-sm text-lusa-warm group-hover:text-lusa-gold transition-colors">WhatsApp</span>
+          <a id="footer-whatsapp" href="#" target="_blank" class="w-9 h-9 border border-lusa-gray hover:border-lusa-gold flex items-center justify-center text-lusa-muted hover:text-lusa-gold transition-all duration-300">
+            <i class="fab fa-whatsapp text-sm"></i>
           </a>
         </div>
       </div>
-      <div class="border-t border-lusa-gray pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-        <p class="font-sans text-xs text-lusa-warm">© 2024 Lusamade · Carpintaria & Interiores. Todos os direitos reservados.</p>
-        <p class="font-sans text-xs text-lusa-warm">Portugal · Projetos exclusivos em todo o país</p>
+
+      <div>
+        <div class="label-tag mb-5">Navegação</div>
+        <ul class="space-y-3">
+          <li><a href="#servicos" class="font-sans text-sm text-lusa-muted hover:text-lusa-gold transition-colors">Serviços</a></li>
+          <li><a href="#portfolio" class="font-sans text-sm text-lusa-muted hover:text-lusa-gold transition-colors">Portfolio</a></li>
+          <li><a href="#sobre" class="font-sans text-sm text-lusa-muted hover:text-lusa-gold transition-colors">Sobre Nós</a></li>
+          <li><a href="#processo" class="font-sans text-sm text-lusa-muted hover:text-lusa-gold transition-colors">Processo</a></li>
+          <li><a href="#contacto" class="font-sans text-sm text-lusa-muted hover:text-lusa-gold transition-colors">Contacto</a></li>
+        </ul>
       </div>
+
+      <div>
+        <div class="label-tag mb-5">Contactos</div>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <i class="fas fa-phone-alt text-lusa-gold text-xs w-4 text-center"></i>
+            <a id="footer-phone" href="tel:+351910000000" class="font-sans text-sm text-lusa-muted hover:text-lusa-gold transition-colors">+351 910 000 000</a>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fas fa-envelope text-lusa-gold text-xs w-4 text-center"></i>
+            <a id="footer-email" href="mailto:geral@lusamade.pt" class="font-sans text-sm text-lusa-muted hover:text-lusa-gold transition-colors">geral@lusamade.pt</a>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fas fa-map-marker-alt text-lusa-gold text-xs w-4 text-center"></i>
+            <span class="font-sans text-sm text-lusa-muted">Portugal · Cobertura nacional</span>
+          </div>
+        </div>
+        <div class="mt-6 pt-6 border-t border-lusa-gray">
+          <a href="#contacto" class="btn-gold w-full text-center py-3 block" style="font-size:11px">Pedir Orçamento</a>
+        </div>
+      </div>
+
     </div>
-  </footer>
 
-  <button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-8 right-8 w-12 h-12 bg-lusa-gold text-lusa-dark flex items-center justify-center opacity-0 transition-opacity duration-300 z-40 hover:bg-lusa-gold-light">
-    <i class="fas fa-chevron-up text-sm"></i>
-  </button>
+    <div class="border-t border-lusa-gray pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
+      <p class="font-sans text-xs text-lusa-muted">© 2024 Lusamade · Carpintaria & Interiores. Todos os direitos reservados.</p>
+      <p class="font-sans text-xs text-lusa-muted">Desenvolvido em Portugal · Projetos exclusivos em todo o país</p>
+    </div>
+  </div>
+</footer>
 
-  <script>
-    // ---- Utilitários ----
-    function toggleMenu() {
-      document.getElementById('mobileMenu').classList.toggle('open');
-    }
+<!-- ═══════════════════════════════════════════
+     STICKY MOBILE CTA
+═══════════════════════════════════════════ -->
+<div class="sticky-cta">
+  <a href="#contacto" class="btn-gold w-full text-center py-3 block" style="font-size:12px">
+    <i class="fas fa-paper-plane mr-2 text-xs"></i>
+    Pedir Orçamento
+  </a>
+</div>
 
-    window.addEventListener('scroll', () => {
-      const nb = document.getElementById('navbar');
-      const bt = document.getElementById('backTop');
-      if (window.scrollY > 100) { nb.classList.add('scrolled'); bt.style.opacity='1'; }
-      else { nb.classList.remove('scrolled'); bt.style.opacity='0'; }
-    });
+<!-- ═══════════════════════════════════════════
+     BACK TO TOP
+═══════════════════════════════════════════ -->
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Topo">
+  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M7 13V1M1 7l6-6 6 6"/>
+  </svg>
+</button>
 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-    document.querySelectorAll('.animate-fade-up').forEach(el => observer.observe(el));
+<script>
+  // ---- Mobile Menu ----
+  function openMenu() { document.getElementById('mobMenu').classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeMenu() { document.getElementById('mobMenu').classList.remove('open'); document.body.style.overflow=''; }
 
-    // ---- Carregar configurações ----
-    async function loadConfig() {
-      try {
-        const res = await fetch('/api/config');
-        const cfg = await res.json();
+  // ---- Scroll events ----
+  window.addEventListener('scroll', () => {
+    const nb = document.getElementById('navbar');
+    const tt = document.getElementById('toTop');
+    if (window.scrollY > 80) { nb.classList.add('scrolled'); tt.style.opacity='1'; tt.style.pointerEvents='auto'; }
+    else { nb.classList.remove('scrolled'); tt.style.opacity='0'; tt.style.pointerEvents='none'; }
+  }, { passive: true });
 
-        // Contactos
-        if (cfg.telefone) {
-          document.getElementById('contact-phone').textContent = cfg.telefone;
-          document.getElementById('contact-phone').href = 'tel:' + cfg.telefone.replace(/\\s/g,'');
-        }
-        if (cfg.email) {
-          document.getElementById('contact-email').textContent = cfg.email;
-          document.getElementById('contact-email').href = 'mailto:' + cfg.email;
-        }
-        if (cfg.instagram) {
-          const ig = cfg.instagram;
-          document.getElementById('contact-instagram').textContent = '@' + ig;
-          document.getElementById('contact-instagram').href = 'https://instagram.com/' + ig;
-          document.getElementById('footer-instagram').querySelector('span').textContent = '@' + ig;
-          document.getElementById('footer-instagram').href = 'https://instagram.com/' + ig;
-        }
-        if (cfg.whatsapp) {
-          document.getElementById('contact-whatsapp').href = 'https://wa.me/' + cfg.whatsapp;
-          document.getElementById('footer-whatsapp').href = 'https://wa.me/' + cfg.whatsapp;
-        }
+  // ---- Intersection Observer (fade-up) ----
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
 
-        // Stats
-        if (cfg.stat_projetos) document.getElementById('stat-projetos').textContent = cfg.stat_projetos;
-        if (cfg.stat_anos) document.getElementById('stat-anos').textContent = cfg.stat_anos;
-
-        // Sobre
-        if (cfg.sobre_texto1) document.getElementById('sobre-texto1').textContent = cfg.sobre_texto1;
-        if (cfg.sobre_texto2) document.getElementById('sobre-texto2').textContent = cfg.sobre_texto2;
-
-      } catch(e) { console.log('Config não disponível.'); }
-    }
-
-    // ---- Carregar Portfolio ----
-    async function loadPortfolio() {
-      try {
-        const res = await fetch('/api/portfolio');
-        const items = await res.json();
-        const grid = document.getElementById('portfolio-grid');
-
-        if (!items.length) {
-          grid.innerHTML = '<div class="col-span-full text-center py-16 text-lusa-warm font-sans">Portfolio em breve...</div>';
-          return;
-        }
-
-        const fallbackImgs = [
-          'https://sspark.genspark.ai/cfimages?u1=FlB2IMwkmJE0f07tU3sGA2JRqKPLr2Y5KOgci0d%2FqXeFJO3AgsIQet3kKMl68pLhbJjEbobNRO9U74oWec3MLQZmQ6BlEmR8vZksgFNYaBCx17jTjqsRKZYlB2wQt8JPNiXdaZW%2B%2BrlFodd6Jdp2j8daNDtJVY0PHoMtx1YBrS2IZqtlzVIUHv7lHpOueFpCyA99cw%3D%3D&u2=YFYVWrIxHQ1m4qXp&width=2560',
-          'https://sspark.genspark.ai/cfimages?u1=JJoWPO7DzO4GHPxuIihu%2Baq%2FEtScGs9VsgivaRqUIGS7idNUtMFioMYTU0tJ3GWPqh2jQmwdFYfCri4W46Ge2A74oAPVWK7w6WOKBhvV7FO%2By3Et50Bgs5BqUn72YbxxxiiNGjPI407W&u2=4uIh7IPlCMe3LWco&width=2560',
-          'https://sspark.genspark.ai/cfimages?u1=sxtoRn831IjvjMBCKr72VXyZhS9ENya%2FpZvj9IFRBmWptgYkHpkj981Znhhr3%2BAxgVKfHNL%2BZ2a6xyB4aWUgNQXFCFtkLpE2TucaXKKtUPN3HQsifgzH738%2FPdvgI01xRwo4aBWOLUdrlUc5SfHQ%2B8lWSnHRBbNkdn1MTaRpAbyxj2oMz7bIB%2F7MvdpDVF6NNRZfEaesrFURTPdPFchpUAaKe%2B%2FxLuvNGfQVBWXf%2F0RiNzFfJlhNcOmKZuEa&u2=dXWs6FBl75DiwJfZ&width=2560',
-          'https://sspark.genspark.ai/cfimages?u1=W%2FNmzaBkx00ggqczujHQFtW67Dkr4Ek84zFIklJGfLMpESIbitIuAfUrU%2FmTJ2NwB2qL%2F9sDy9T44nwswrtWnX%2FMx3U5x2FCpLxlc%2BVXQ3wVP5X7ATLz8jeW0T2BShvRxUCCfSZjWUIEPsDQbdxxVtv0&u2=GCwLZTehYd31sZSD&width=2560',
-          'https://sspark.genspark.ai/cfimages?u1=CTykH7XeXHs%2FQy1KtR%2FLq%2F%2BqGRYIOuTVDtMK6xFsjZUKizmDspkXn52AGxqJwosj%2FScbJG1UNR8p5hJ4OZ7U6DuE8%2Bxg5HDseBzIfIOSSsddbCJLRkA7eH0ZoZP8l9AP18zCMKU73GO3v7xsN6vPWhe7V%2BX4NsAGLrA77TpJR65REdabU9MmjQNmh2gr4Mp8D2LrazmYn%2BzidFL873b%2FL3J%2Fl53P%2Fmeeff74oIPcutzpGNA%3D&u2=n1PnO3hE9QQFOvLp&width=2560'
-        ];
-
-        grid.innerHTML = items.map((item, i) => {
-          const isFirst = item.destaque && i === 0;
-          const img = item.imagem_url && !item.imagem_url.startsWith('/static/portfolio/') 
-            ? item.imagem_url 
-            : (item.imagem_url && item.imagem_url !== '/static/portfolio/' + item.imagem_url.split('/').pop() 
-              ? item.imagem_url 
-              : fallbackImgs[i % fallbackImgs.length]);
-          const isVideo = img && (img.endsWith('.mp4') || img.endsWith('.webm'));
-          const mediaTag = isVideo
-            ? \`<video src="\${img}" autoplay muted loop playsinline class="w-full h-full object-cover"></video>\`
-            : \`<img src="\${img}" alt="\${item.titulo}" class="w-full h-full object-cover" onerror="this.src='\${fallbackImgs[i%fallbackImgs.length]}'">\`;
-
-          return \`
-            <div class="portfolio-item cursor-pointer \${isFirst ? 'lg:col-span-2' : ''}" style="height:\${isFirst ? '450px' : '280px'}">
-              \${mediaTag}
-              <div class="portfolio-overlay flex items-end p-6">
-                <div>
-                  <span class="tag-gold text-xs font-sans px-3 py-1 mb-2 inline-block">\${item.categoria}</span>
-                  <h3 class="font-serif \${isFirst ? 'text-2xl' : 'text-lg'} text-lusa-cream font-light">\${item.titulo}</h3>
-                  <p class="font-sans text-xs text-lusa-warm mt-1">\${item.localizacao || ''}\${item.localizacao && item.ano ? ' · ' : ''}\${item.ano || ''}</p>
-                </div>
-              </div>
-            </div>\`;
-        }).join('');
-      } catch(e) {
-        document.getElementById('portfolio-grid').innerHTML = '<div class="col-span-full text-center py-16 text-lusa-warm font-sans">Portfolio em breve...</div>';
-      }
-    }
-
-    // ---- Carregar Testemunhos ----
-    async function loadTestimonials() {
-      try {
-        const res = await fetch('/api/testemunhos');
-        const items = await res.json();
-        const grid = document.getElementById('testemunhos-grid');
-
-        if (!items.length) {
-          grid.innerHTML = '<div class="col-span-full text-center py-8 text-lusa-warm font-sans">Testemunhos em breve...</div>';
-          return;
-        }
-
-        grid.innerHTML = items.map(t => \`
-          <div class="testimonial-card p-8">
-            <div class="flex gap-1 mb-4">\${'<i class="fas fa-star text-lusa-gold text-sm"></i>'.repeat(t.estrelas || 5)}</div>
-            <p class="font-serif text-lusa-cream font-light italic text-lg leading-relaxed mb-6">"\${t.texto}"</p>
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-lusa-gold flex items-center justify-center text-lusa-dark font-serif font-medium">\${t.nome.charAt(0)}</div>
-              <div>
-                <div class="font-sans text-sm text-lusa-cream font-medium">\${t.nome}</div>
-                <div class="font-sans text-xs text-lusa-warm">\${t.local_servico || ''}</div>
-              </div>
-            </div>
-          </div>\`).join('');
-      } catch(e) {
-        document.getElementById('testemunhos-grid').innerHTML = '';
-      }
-    }
-
-    // ---- Formulário de contacto ----
-    document.getElementById('contactForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('btnText');
-      btn.textContent = 'A enviar...';
-
-      try {
-        const res = await fetch('/api/contacto', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            nome: document.getElementById('f-nome').value,
-            email: document.getElementById('f-email').value,
-            telefone: document.getElementById('f-telefone').value,
-            servico: document.getElementById('f-servico').value,
-            mensagem: document.getElementById('f-mensagem').value
-          })
+  // ---- Load Config ----
+  async function loadConfig() {
+    try {
+      const res = await fetch('/api/config');
+      const cfg = await res.json();
+      if (cfg.telefone) {
+        const tel = cfg.telefone;
+        ['contact-phone','footer-phone'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) { el.textContent = tel; el.href = 'tel:' + tel.replace(/\\s/g,''); }
         });
-        const data = await res.json();
-        if (data.ok) {
-          document.getElementById('contactForm').classList.add('hidden');
-          document.getElementById('successMsg').classList.remove('hidden');
-        } else {
-          throw new Error(data.erro);
-        }
-      } catch(err) {
-        btn.textContent = 'Enviar Pedido de Orçamento';
-        document.getElementById('errorMsg').classList.remove('hidden');
       }
-    });
+      if (cfg.email) {
+        const em = cfg.email;
+        ['contact-email','footer-email'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) { el.textContent = em; el.href = 'mailto:' + em; }
+        });
+      }
+      if (cfg.instagram) {
+        const ig = cfg.instagram;
+        ['contact-instagram'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) { el.textContent = '@' + ig; el.href = 'https://instagram.com/' + ig; }
+        });
+        ['footer-instagram'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.href = 'https://instagram.com/' + ig;
+        });
+      }
+      if (cfg.whatsapp) {
+        const wa = 'https://wa.me/' + cfg.whatsapp;
+        ['contact-whatsapp','footer-whatsapp'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.href = wa;
+        });
+      }
+      if (cfg.stat_projetos) document.getElementById('stat-projetos').textContent = cfg.stat_projetos;
+      if (cfg.stat_anos) document.getElementById('stat-anos').textContent = cfg.stat_anos;
+      if (cfg.sobre_texto1) document.getElementById('sobre-texto1').textContent = cfg.sobre_texto1;
+      if (cfg.sobre_texto2) document.getElementById('sobre-texto2').textContent = cfg.sobre_texto2;
+      if (cfg.hero_subtitulo) document.getElementById('hero-subtitulo').textContent = cfg.hero_subtitulo;
+    } catch(e) { /* silencioso */ }
+  }
 
-    // ---- Iniciar ----
-    loadConfig();
-    loadPortfolio();
-    loadTestimonials();
-  </script>
+  // ---- Load Portfolio ----
+  async function loadPortfolio() {
+    try {
+      const res = await fetch('/api/portfolio');
+      const items = await res.json();
+      if (!items || !items.length) return; // keep placeholders
+
+      const grid = document.getElementById('portfolio-grid');
+      grid.innerHTML = items.map((item, i) => {
+        const isLarge = item.destaque && i === 0;
+        const img = item.imagem_url || '';
+        const isVideo = img.endsWith('.mp4') || img.endsWith('.webm');
+        const h = isLarge ? '420px' : '320px';
+        const span = isLarge ? 'lg:col-span-2' : '';
+        const media = isVideo
+          ? \`<video src="\${img}" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover"></video>\`
+          : img
+            ? \`<img src="\${img}" alt="\${item.titulo}" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.7s ease">\`
+            : \`<div style="width:100%;height:100%;background:#141414;display:flex;align-items:center;justify-content:center"><i class="fas fa-image" style="color:#2a2a2a;font-size:32px"></i></div>\`;
+        return \`
+          <div class="port-item \${span}" style="height:\${h}">
+            \${media}
+            <div class="port-overlay">
+              <div>
+                <span class="port-cat">\${item.categoria || ''}</span>
+                <h3 class="font-serif \${isLarge?'text-2xl':'text-xl'} text-lusa-cream font-medium mt-2">\${item.titulo}</h3>
+                <p class="font-sans text-xs text-lusa-warm mt-1">\${[item.localizacao, item.ano].filter(Boolean).join(' · ')}</p>
+              </div>
+            </div>
+            <div class="port-ver">Ver Projeto</div>
+          </div>\`;
+      }).join('');
+
+      // reattach hover scale on images
+      grid.querySelectorAll('.port-item img').forEach(img => {
+        const item = img.closest('.port-item');
+        item.addEventListener('mouseenter', () => { img.style.transform = 'scale(1.06)'; });
+        item.addEventListener('mouseleave', () => { img.style.transform = ''; });
+      });
+    } catch(e) { /* keep placeholders */ }
+  }
+
+  // ---- Load Testimonials ----
+  async function loadTestimonials() {
+    try {
+      const res = await fetch('/api/testemunhos');
+      const items = await res.json();
+      if (!items || !items.length) return; // keep defaults
+
+      const grid = document.getElementById('testemunhos-grid');
+      grid.innerHTML = items.map(t => \`
+        <div class="test-card p-8">
+          <span class="test-quote">"</span>
+          <p class="font-serif text-lusa-cream font-light italic text-lg leading-relaxed mb-6">\${t.texto}</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-lusa-gold flex items-center justify-center text-lusa-dark font-serif font-semibold text-sm flex-shrink-0">\${t.nome.charAt(0).toUpperCase()}</div>
+            <div>
+              <div class="font-sans text-sm text-lusa-cream font-medium">\${t.nome}</div>
+              <div class="font-sans text-xs text-lusa-muted">\${t.local_servico || ''}</div>
+            </div>
+            <div class="ml-auto flex gap-0.5">\${'<i class="fas fa-star text-lusa-gold text-xs"></i>'.repeat(t.estrelas || 5)}</div>
+          </div>
+        </div>\`).join('');
+    } catch(e) { /* keep defaults */ }
+  }
+
+  // ---- Contact Form ----
+  document.getElementById('contactForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('btnText');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2 text-xs"></i>A enviar...';
+
+    try {
+      const res = await fetch('/api/contacto', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nome: document.getElementById('f-nome').value,
+          email: document.getElementById('f-email').value,
+          telefone: document.getElementById('f-telefone').value,
+          servico: document.getElementById('f-servico').value,
+          mensagem: document.getElementById('f-mensagem').value
+        })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        document.getElementById('contactForm').style.display = 'none';
+        document.getElementById('successMsg').classList.remove('hidden');
+        document.getElementById('errorMsg').classList.add('hidden');
+      } else {
+        throw new Error(data.erro || 'Erro desconhecido');
+      }
+    } catch(err) {
+      btn.innerHTML = '<i class="fas fa-paper-plane mr-2 text-xs"></i>Solicitar Orçamento';
+      document.getElementById('errorMsg').classList.remove('hidden');
+    }
+  });
+
+  // ---- Init ----
+  loadConfig();
+  loadPortfolio();
+  loadTestimonials();
+</script>
 </body>
 </html>`
 }
