@@ -325,8 +325,8 @@ function homePage() {
     body { background-color: #080808; color: #f8f4ed; font-family: 'Inter', sans-serif; overflow-x: hidden; }
 
     /* ——— NAV ——— */
-    #navbar { transition: all 0.4s ease; }
-    #navbar.scrolled { background: rgba(8,8,8,0.97); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(196,151,63,0.15); }
+    #navbar { transition: all 0.4s ease; z-index: 50; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); background: rgba(8,8,8,0.75); }
+    #navbar.scrolled { background: rgba(8,8,8,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(196,151,63,0.15); }
     .nav-link { position: relative; color: #b8ad9e; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.3s; }
     .nav-link::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: #c4973f; transition: width 0.35s ease; }
     .nav-link:hover { color: #f8f4ed; }
@@ -361,12 +361,18 @@ function homePage() {
     .svc-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #c4973f, transparent); transform: scaleX(0); transition: transform 0.4s ease; }
     .svc-card:hover { border-color: rgba(196,151,63,0.35); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
     .svc-card:hover::before { transform: scaleX(1); }
-    .svc-img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.6s ease; }
+    .svc-img-wrap { width: 100%; height: 200px; overflow: hidden; background: #1a1a1a; position: relative; flex-shrink: 0; }
+    .svc-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; display: block; }
     .svc-card:hover .svc-img { transform: scale(1.05); }
 
     /* ——— PORTFOLIO ——— */
-    .port-item { overflow: hidden; position: relative; cursor: pointer; }
-    .port-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; display: block; }
+    .port-item { overflow: hidden; position: relative; cursor: pointer; background: #141414; }
+    .port-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; display: block; position: absolute; inset: 0; }
+    .port-img-wrap { width: 100%; height: 100%; position: absolute; inset: 0; }
+    /* Fallback de imagem quebrada */
+    .img-fallback { width: 100%; height: 100%; background: #1a1a1a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; position: absolute; inset: 0; }
+    .img-fallback i { color: rgba(196,151,63,0.4); font-size: 28px; }
+    .img-fallback span { font-family: 'Playfair Display', serif; font-size: 13px; color: rgba(196,151,63,0.5); letter-spacing: 0.2em; text-transform: uppercase; }
     .port-item:hover img { transform: scale(1.06); }
     .port-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.3) 50%, transparent 100%); opacity: 0; transition: opacity 0.4s ease; display: flex; align-items: flex-end; padding: 24px; }
     .port-item:hover .port-overlay { opacity: 1; }
@@ -481,10 +487,11 @@ function homePage() {
 <section id="inicio" class="relative min-h-screen flex items-end pb-16 md:pb-24 overflow-hidden">
   <div class="absolute inset-0">
     <img
-      src="https://sspark.genspark.ai/cfimages?u1=FlB2IMwkmJE0f07tU3sGA2JRqKPLr2Y5KOgci0d%2FqXeFJO3AgsIQet3kKMl68pLhbJjEbobNRO9U74oWec3MLQZmQ6BlEmR8vZksgFNYaBCx17jTjqsRKZYlB2wQt8JPNiXdaZW%2B%2BrlFodd6Jdp2j8daNDtJVY0PHoMtx1YBrS2IZqtlzVIUHv7lHpOueFpCyA99cw%3D%3D&u2=YFYVWrIxHQ1m4qXp&width=2560"
+      src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1920&q=85&auto=format&fit=crop"
       alt="Cozinha por medida Lusamade"
       class="hero-img"
       id="hero-img"
+      onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80&auto=format&fit=crop'"
     >
     <div class="hero-gradient absolute inset-0"></div>
   </div>
@@ -565,12 +572,13 @@ function homePage() {
 
       <!-- Cozinhas -->
       <div class="svc-card fade-up">
-        <div class="overflow-hidden">
+        <div class="svc-img-wrap">
           <img
-            src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80"
+            src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80&auto=format&fit=crop"
             alt="Cozinha por medida"
             class="svc-img"
-            onerror="this.parentElement.style.background='#1a1a1a';this.style.display='none'"
+            onerror="imgFallback(this,'Cozinha')"
+            loading="lazy"
           >
         </div>
         <div class="p-7">
@@ -591,12 +599,13 @@ function homePage() {
 
       <!-- Roupeiros -->
       <div class="svc-card fade-up d1">
-        <div class="overflow-hidden">
+        <div class="svc-img-wrap">
           <img
-            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"
+            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80&auto=format&fit=crop"
             alt="Roupeiro personalizado"
             class="svc-img"
-            onerror="this.parentElement.style.background='#1a1a1a';this.style.display='none'"
+            onerror="imgFallback(this,'Roupeiro')"
+            loading="lazy"
           >
         </div>
         <div class="p-7">
@@ -617,12 +626,13 @@ function homePage() {
 
       <!-- Mobiliário -->
       <div class="svc-card fade-up d2">
-        <div class="overflow-hidden">
+        <div class="svc-img-wrap">
           <img
-            src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80"
+            src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=80&auto=format&fit=crop"
             alt="Mobiliário à medida"
             class="svc-img"
-            onerror="this.parentElement.style.background='#1a1a1a';this.style.display='none'"
+            onerror="imgFallback(this,'Mobiliário')"
+            loading="lazy"
           >
         </div>
         <div class="p-7">
@@ -643,12 +653,13 @@ function homePage() {
 
       <!-- Projeto 3D -->
       <div class="svc-card fade-up d3">
-        <div class="overflow-hidden">
+        <div class="svc-img-wrap">
           <img
-            src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=600&q=80"
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80&auto=format&fit=crop"
             alt="Projeto 3D planeamento"
             class="svc-img"
-            onerror="this.parentElement.style.background='#1a1a1a';this.style.display='none'"
+            onerror="imgFallback(this,'Projeto 3D')"
+            loading="lazy"
           >
         </div>
         <div class="p-7">
@@ -693,67 +704,10 @@ function homePage() {
 
     <!-- Portfolio grid dinâmico -->
     <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 fade-up d1">
-      <!-- Placeholders enquanto carrega -->
-      <div class="port-item" style="height:360px">
-        <div style="width:100%;height:100%;background:linear-gradient(135deg,#141414,#1e1e1e);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">
-          <i class="fas fa-kitchen-set" style="color:rgba(196,151,63,0.3);font-size:32px"></i>
-          <span style="font-family:'Inter',sans-serif;font-size:12px;color:#3a3a3a;letter-spacing:0.1em;text-transform:uppercase">Cozinha Lisboa · 2024</span>
-        </div>
-        <div class="port-overlay">
-          <div><span class="port-cat">Cozinha</span><h3 class="font-serif text-xl text-lusa-cream font-medium mt-2">Cozinha Lisboa</h3><p class="font-sans text-xs text-lusa-warm mt-1">Lisboa · 2024</p></div>
-        </div>
-        <div class="port-ver">Ver Projeto</div>
-      </div>
-      <div class="port-item" style="height:360px">
-        <div style="width:100%;height:100%;background:linear-gradient(135deg,#111,#191919);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">
-          <i class="fas fa-door-open" style="color:rgba(196,151,63,0.3);font-size:32px"></i>
-          <span style="font-family:'Inter',sans-serif;font-size:12px;color:#3a3a3a;letter-spacing:0.1em;text-transform:uppercase">Roupeiro Porto · 2024</span>
-        </div>
-        <div class="port-overlay">
-          <div><span class="port-cat">Roupeiro</span><h3 class="font-serif text-xl text-lusa-cream font-medium mt-2">Closet Porto</h3><p class="font-sans text-xs text-lusa-warm mt-1">Porto · 2024</p></div>
-        </div>
-        <div class="port-ver">Ver Projeto</div>
-      </div>
-      <div class="port-item" style="height:360px">
-        <div style="width:100%;height:100%;background:linear-gradient(135deg,#131313,#1c1c1c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">
-          <i class="fas fa-couch" style="color:rgba(196,151,63,0.3);font-size:32px"></i>
-          <span style="font-family:'Inter',sans-serif;font-size:12px;color:#3a3a3a;letter-spacing:0.1em;text-transform:uppercase">Sala Braga · 2024</span>
-        </div>
-        <div class="port-overlay">
-          <div><span class="port-cat">Mobiliário</span><h3 class="font-serif text-xl text-lusa-cream font-medium mt-2">Sala Braga</h3><p class="font-sans text-xs text-lusa-warm mt-1">Braga · 2024</p></div>
-        </div>
-        <div class="port-ver">Ver Projeto</div>
-      </div>
-      <div class="port-item" style="height:280px">
-        <div style="width:100%;height:100%;background:linear-gradient(135deg,#0e0e0e,#181818);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
-          <i class="fas fa-bed" style="color:rgba(196,151,63,0.25);font-size:28px"></i>
-          <span style="font-family:'Inter',sans-serif;font-size:11px;color:#333;letter-spacing:0.1em;text-transform:uppercase">Quarto Cascais</span>
-        </div>
-        <div class="port-overlay">
-          <div><span class="port-cat">Quarto</span><h3 class="font-serif text-lg text-lusa-cream font-medium mt-2">Suite Cascais</h3></div>
-        </div>
-        <div class="port-ver">Ver Projeto</div>
-      </div>
-      <div class="port-item" style="height:280px">
-        <div style="width:100%;height:100%;background:linear-gradient(135deg,#101010,#1a1a1a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
-          <i class="fas fa-briefcase" style="color:rgba(196,151,63,0.25);font-size:28px"></i>
-          <span style="font-family:'Inter',sans-serif;font-size:11px;color:#333;letter-spacing:0.1em;text-transform:uppercase">Escritório Sintra</span>
-        </div>
-        <div class="port-overlay">
-          <div><span class="port-cat">Escritório</span><h3 class="font-serif text-lg text-lusa-cream font-medium mt-2">Home Office Sintra</h3></div>
-        </div>
-        <div class="port-ver">Ver Projeto</div>
-      </div>
-      <div class="port-item" style="height:280px">
-        <div style="width:100%;height:100%;background:linear-gradient(135deg,#0f0f0f,#191919);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
-          <i class="fas fa-sink" style="color:rgba(196,151,63,0.25);font-size:28px"></i>
-          <span style="font-family:'Inter',sans-serif;font-size:11px;color:#333;letter-spacing:0.1em;text-transform:uppercase">Casa de Banho</span>
-        </div>
-        <div class="port-overlay">
-          <div><span class="port-cat">Casa de Banho</span><h3 class="font-serif text-lg text-lusa-cream font-medium mt-2">Monocromo Faro</h3></div>
-        </div>
-        <div class="port-ver">Ver Projeto</div>
-      </div>
+      <!-- Skeleton loading -->
+      <div class="port-item" style="height:360px"><div class="img-fallback"><i class="fas fa-image"></i><span>A carregar...</span></div></div>
+      <div class="port-item" style="height:360px"><div class="img-fallback"><i class="fas fa-image"></i><span>A carregar...</span></div></div>
+      <div class="port-item" style="height:360px"><div class="img-fallback"><i class="fas fa-image"></i><span>A carregar...</span></div></div>
     </div>
 
   </div>
@@ -771,9 +725,11 @@ function homePage() {
       <div class="fade-up">
         <div class="about-img-frame">
           <img
-            src="https://sspark.genspark.ai/cfimages?u1=YmY80PeXz1%2Bhasv%2FQPL%2BY%2BgAGk57KMY3LhAmeyWm0J0FI%2BnN9%2FfamLLEP7G6IPX7YgAJ%2FOVQpojabGguEVpkJvxLkCEDl3Ao53GvCrb2phxaPqnFaiIqpWQ%2BsLOvYhlE%2F5dwofT%2F2yKjBtSgWhGLMurLI%2FqbA41esepzxl90HxTeWW%2FtjQOChjTODAs7kKPBQAtjhqer2T1IA%2FmOhNEFjk7cMawc3x50bj8O12wyXGtqcmdcU%2Fw5iHzzx3TWcRfCJ4VjlrVxBAHj%2FeT%2BYG%2FeK%2B026RaxwY%2BXHtcfUDc%3D&u2=PrHF1ho1rwMXFMqu&width=2560"
-            alt="Equipa Lusamade carpintaria"
+            src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=900&q=85&auto=format&fit=crop"
+            alt="Carpinteiro Lusamade a trabalhar"
             class="w-full aspect-[4/5] object-cover"
+            onerror="imgFallback(this,'Lusamade')"
+            loading="lazy"
           >
         </div>
       </div>
@@ -1094,7 +1050,7 @@ function homePage() {
             <textarea id="f-mensagem" required rows="5" placeholder="Descreva brevemente o seu projeto, espaço e o que pretende..." class="f-input resize-none"></textarea>
           </div>
 
-          <button type="submit" class="btn-gold w-full py-4 text-center" style="letter-spacing:0.15em">
+          <button type="submit" id="contactBtn" class="btn-gold w-full py-4 text-center" style="letter-spacing:0.15em">
             <span id="btnText">
               <i class="fas fa-paper-plane mr-2 text-xs"></i>
               Solicitar Orçamento
@@ -1107,12 +1063,17 @@ function homePage() {
 
         </form>
 
-        <div id="successMsg" class="hidden mt-6 p-8 border border-lusa-gold bg-lusa-gold/5 text-center">
-          <div class="w-14 h-14 bg-lusa-gold/10 border border-lusa-gold/30 flex items-center justify-center mx-auto mb-4">
-            <i class="fas fa-check text-lusa-gold text-lg"></i>
+        <div id="successMsg" class="hidden" style="margin-top:0;padding:40px 32px;border:1px solid rgba(196,151,63,0.35);background:rgba(196,151,63,0.04);text-align:center">
+          <div style="width:60px;height:60px;background:rgba(196,151,63,0.1);border:1px solid rgba(196,151,63,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+            <i class="fas fa-check" style="color:#c4973f;font-size:22px"></i>
           </div>
-          <h3 class="font-serif text-lusa-cream text-2xl font-medium mb-2">Mensagem enviada!</h3>
-          <p class="font-sans text-sm text-lusa-warm">Entraremos em contacto em <strong class="text-lusa-cream">menos de 24 horas</strong>.</p>
+          <div style="font-family:'Playfair Display',serif;font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:#c4973f;margin-bottom:12px">Pedido Recebido</div>
+          <h3 class="font-serif text-lusa-cream" style="font-size:26px;font-weight:500;margin-bottom:10px">Obrigado pelo contacto!</h3>
+          <p class="font-sans text-lusa-warm" style="font-size:14px;line-height:1.7;max-width:320px;margin:0 auto">
+            A sua mensagem foi recebida com sucesso. Entraremos em contacto em <strong class="text-lusa-cream">menos de 24 horas</strong> úteis.
+          </p>
+          <div style="width:40px;height:1px;background:rgba(196,151,63,0.3);margin:20px auto"></div>
+          <p class="font-sans" style="font-size:12px;color:#4a4540">Se for urgente, contacte-nos diretamente por WhatsApp.</p>
         </div>
 
         <div id="errorMsg" class="hidden mt-4 p-4 border border-red-900/50 bg-red-900/10 text-center">
@@ -1272,32 +1233,58 @@ function homePage() {
     } catch(e) { /* silencioso */ }
   }
 
+  // ---- imgFallback global ----
+  function imgFallback(el, label) {
+    const parent = el.closest('.port-item') || el.parentElement;
+    el.style.display = 'none';
+    // Evitar duplicar fallback
+    if (parent.querySelector('.img-fallback')) return;
+    const fb = document.createElement('div');
+    fb.className = 'img-fallback';
+    fb.innerHTML = '<i class="fas fa-image"></i><span>' + (label || 'Lusamade') + '</span>';
+    parent.appendChild(fb);
+  }
+
   // ---- Load Portfolio ----
   async function loadPortfolio() {
     try {
       const res = await fetch('/api/portfolio');
       const items = await res.json();
-      if (!items || !items.length) return; // keep placeholders
-
       const grid = document.getElementById('portfolio-grid');
+
+      if (!Array.isArray(items) || !items.length) {
+        // Fallback visual sem dados
+        grid.innerHTML = [
+          { cat: 'Cozinha', icon: 'fa-fire-burner', label: 'Cozinha Lisboa · 2024', h: '360px' },
+          { cat: 'Roupeiro', icon: 'fa-door-open', label: 'Closet Porto · 2024', h: '360px' },
+          { cat: 'Sala', icon: 'fa-couch', label: 'Sala Braga · 2024', h: '360px' }
+        ].map(p => \`
+          <div class="port-item" style="height:\${p.h};position:relative">
+            <div class="img-fallback"><i class="fas \${p.icon}"></i><span>\${p.label}</span></div>
+            <div class="port-overlay"><div><span class="port-cat">\${p.cat}</span></div></div>
+          </div>\`).join('');
+        return;
+      }
+
       grid.innerHTML = items.map((item, i) => {
         const isLarge = item.destaque && i === 0;
-        const img = item.imagem_url || '';
-        const isVideo = img.endsWith('.mp4') || img.endsWith('.webm');
-        const h = isLarge ? '420px' : '320px';
+        const imgUrl = item.imagem_url || '';
+        const isVideo = imgUrl.endsWith('.mp4') || imgUrl.endsWith('.webm');
+        const h = isLarge ? '440px' : '340px';
         const span = isLarge ? 'lg:col-span-2' : '';
+        const safeLabel = (item.titulo || 'Lusamade').replace(/'/g, '').replace(/"/g, '');
         const media = isVideo
-          ? \`<video src="\${img}" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover"></video>\`
-          : img
-            ? \`<img src="\${img}" alt="\${item.titulo}" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.7s ease">\`
-            : \`<div style="width:100%;height:100%;background:#141414;display:flex;align-items:center;justify-content:center"><i class="fas fa-image" style="color:#2a2a2a;font-size:32px"></i></div>\`;
+          ? \`<video src="\${imgUrl}" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0"></video>\`
+          : imgUrl
+            ? \`<img src="\${imgUrl}" alt="\${safeLabel}" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.7s ease;position:absolute;inset:0" onerror="imgFallback(this,'\${safeLabel}')" loading="lazy">\`
+            : \`<div class="img-fallback"><i class="fas fa-image"></i><span>\${safeLabel}</span></div>\`;
         return \`
-          <div class="port-item \${span}" style="height:\${h}">
+          <div class="port-item \${span}" style="height:\${h};position:relative">
             \${media}
             <div class="port-overlay">
               <div>
                 <span class="port-cat">\${item.categoria || ''}</span>
-                <h3 class="font-serif \${isLarge?'text-2xl':'text-xl'} text-lusa-cream font-medium mt-2">\${item.titulo}</h3>
+                <h3 class="font-serif \${isLarge ? 'text-2xl' : 'text-xl'} text-lusa-cream font-medium mt-2">\${item.titulo}</h3>
                 <p class="font-sans text-xs text-lusa-warm mt-1">\${[item.localizacao, item.ano].filter(Boolean).join(' · ')}</p>
               </div>
             </div>
@@ -1305,7 +1292,7 @@ function homePage() {
           </div>\`;
       }).join('');
 
-      // reattach hover scale on images
+      // hover scale on images
       grid.querySelectorAll('.port-item img').forEach(img => {
         const item = img.closest('.port-item');
         item.addEventListener('mouseenter', () => { img.style.transform = 'scale(1.06)'; });
@@ -1341,32 +1328,58 @@ function homePage() {
   // ---- Contact Form ----
   document.getElementById('contactForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const btn = document.getElementById('btnText');
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2 text-xs"></i>A enviar...';
+    const form = document.getElementById('contactForm');
+    const btn = document.getElementById('contactBtn');
+    const btnText = document.getElementById('btnText');
+    const errorEl = document.getElementById('errorMsg');
+
+    // Spinner no botão
+    btn.disabled = true;
+    btn.style.opacity = '0.75';
+    btnText.innerHTML = '<i class="fas fa-spinner fa-spin mr-2 text-xs"></i>A enviar...';
+    errorEl.classList.add('hidden');
 
     try {
       const res = await fetch('/api/contacto', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          nome: document.getElementById('f-nome').value,
-          email: document.getElementById('f-email').value,
-          telefone: document.getElementById('f-telefone').value,
+          nome: document.getElementById('f-nome').value.trim(),
+          email: document.getElementById('f-email').value.trim(),
+          telefone: document.getElementById('f-telefone').value.trim(),
           servico: document.getElementById('f-servico').value,
-          mensagem: document.getElementById('f-mensagem').value
+          mensagem: document.getElementById('f-mensagem').value.trim()
         })
       });
       const data = await res.json();
       if (data.ok) {
-        document.getElementById('contactForm').style.display = 'none';
-        document.getElementById('successMsg').classList.remove('hidden');
-        document.getElementById('errorMsg').classList.add('hidden');
+        // Transição elegante: formulário desaparece, agradecimento aparece
+        form.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        form.style.opacity = '0';
+        form.style.transform = 'translateY(-8px)';
+        setTimeout(() => {
+          form.style.display = 'none';
+          const msg = document.getElementById('successMsg');
+          msg.classList.remove('hidden');
+          msg.style.opacity = '0';
+          msg.style.transform = 'translateY(12px)';
+          msg.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              msg.style.opacity = '1';
+              msg.style.transform = 'translateY(0)';
+            });
+          });
+        }, 420);
       } else {
         throw new Error(data.erro || 'Erro desconhecido');
       }
     } catch(err) {
-      btn.innerHTML = '<i class="fas fa-paper-plane mr-2 text-xs"></i>Solicitar Orçamento';
-      document.getElementById('errorMsg').classList.remove('hidden');
+      btnText.innerHTML = '<i class="fas fa-paper-plane mr-2 text-xs"></i>Solicitar Orçamento';
+      btn.disabled = false;
+      btn.style.opacity = '';
+      errorEl.classList.remove('hidden');
+      errorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   });
 
@@ -1442,7 +1455,10 @@ function adminPage() {
 
     /* ── BUTTONS ── */
     .btn-primary { background: #c4973f; color: #000; border: none; padding: 9px 18px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
-    .btn-primary:hover { background: #d9b46a; }
+    .btn-primary:hover:not(:disabled) { background: #d9b46a; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-danger:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-secondary { background: transparent; border: 1px solid rgba(196,151,63,0.4); color: #c4973f; padding: 8px 16px; font-family: 'Inter', sans-serif; font-size: 12px; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
     .btn-secondary:hover { background: rgba(196,151,63,0.08); border-color: #c4973f; }
     .btn-ghost { background: transparent; border: 1px solid #222; color: #6b6560; padding: 7px 14px; font-family: 'Inter', sans-serif; font-size: 12px; cursor: pointer; transition: all 0.2s; }
@@ -1452,7 +1468,8 @@ function adminPage() {
     .btn-sm { padding: 5px 10px !important; font-size: 11px !important; }
 
     /* ── TABLE ── */
-    .data-table { width: 100%; font-size: 13px; border-collapse: collapse; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; }
+    .data-table { width: 100%; min-width: 600px; font-size: 13px; border-collapse: collapse; }
     .data-table th { text-align: left; padding: 10px 14px; font-size: 10px; font-weight: 500; color: #6b6560; text-transform: uppercase; letter-spacing: 0.12em; border-bottom: 1px solid #1a1a1a; white-space: nowrap; }
     .data-table td { padding: 12px 14px; border-bottom: 1px solid #141414; vertical-align: middle; }
     .data-table tr:last-child td { border-bottom: none; }
@@ -1665,7 +1682,7 @@ function adminPage() {
           </div>
         </div>
         <div class="card" style="overflow:hidden">
-          <div id="msgs-list">
+          <div class="table-wrap" id="msgs-list">
             <div style="padding:32px;text-align:center;color:#4a4540;font-size:13px">A carregar...</div>
           </div>
         </div>
@@ -1678,21 +1695,23 @@ function adminPage() {
           <button onclick="openPortfolioModal()" class="btn-primary"><i class="fas fa-plus"></i> Novo Projeto</button>
         </div>
         <div class="card" style="overflow:hidden">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Projeto</th>
-                <th class="hidden-sm">Categoria</th>
-                <th class="hidden-sm">Local · Ano</th>
-                <th>Destaque</th>
-                <th>Estado</th>
-                <th style="text-align:right">Ações</th>
-              </tr>
-            </thead>
-            <tbody id="portfolio-list">
-              <tr><td colspan="6" style="text-align:center;color:#4a4540;padding:32px">A carregar...</td></tr>
-            </tbody>
-          </table>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Projeto</th>
+                  <th>Categoria</th>
+                  <th>Local · Ano</th>
+                  <th>Destaque</th>
+                  <th>Estado</th>
+                  <th style="text-align:right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="portfolio-list">
+                <tr><td colspan="6" style="text-align:center;color:#4a4540;padding:32px">A carregar...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -1729,7 +1748,7 @@ function adminPage() {
               <div><label class="inp-label">Estatística — Projetos realizados</label><input id="cfg-stat_projetos" class="inp" placeholder="100+"></div>
               <div><label class="inp-label">Estatística — Anos de experiência</label><input id="cfg-stat_anos" class="inp" placeholder="5+"></div>
             </div>
-            <button onclick="saveConfigs(['telefone','email','instagram','whatsapp','morada','stat_projetos','stat_anos'])" class="btn-primary">
+            <button id="btn-save-contactos" onclick="saveConfigsWithFeedback(this,['telefone','email','instagram','whatsapp','morada','stat_projetos','stat_anos'])" class="btn-primary">
               <i class="fas fa-floppy-disk"></i> Guardar Contactos
             </button>
           </div>
@@ -1738,15 +1757,16 @@ function adminPage() {
         <!-- Tab: Textos -->
         <div id="tab-textos" style="display:none">
           <div class="card" style="padding:24px">
-            <p style="font-size:12px;color:#6b6560;margin-bottom:18px;line-height:1.6"><i class="fas fa-circle-info" style="color:#c4973f;margin-right:5px"></i>Os textos são carregados dinamicamente. Guarda e recarrega a página para ver as alterações no site.</p>
+            <p style="font-size:12px;color:#6b6560;margin-bottom:18px;line-height:1.6"><i class="fas fa-circle-info" style="color:#c4973f;margin-right:5px"></i>Os textos são atualizados imediatamente no site após guardar.</p>
             <div style="display:flex;flex-direction:column;gap:14px">
-              <div><label class="inp-label">Subtítulo do Hero (frase de apresentação)</label><textarea id="cfg-hero_subtitulo" rows="3" class="inp" style="resize:vertical" placeholder="Ex: Soluções completas em cozinhas, roupeiros e interiores..."></textarea></div>
+              <div><label class="inp-label">Título do Hero <span style="color:#c4973f">*</span></label><input id="cfg-hero_titulo" class="inp" placeholder="Ex: Carpintaria por medida com foco no detalhe"></div>
+              <div><label class="inp-label">Subtítulo do Hero</label><textarea id="cfg-hero_subtitulo" rows="3" class="inp" style="resize:vertical" placeholder="Ex: Soluções completas em cozinhas, roupeiros e interiores..."></textarea></div>
               <div class="divider"></div>
               <div><label class="inp-label">Sobre Nós · Parágrafo 1</label><textarea id="cfg-sobre_texto1" rows="4" class="inp" style="resize:vertical" placeholder="Apresentação da empresa, missão e valores..."></textarea></div>
               <div><label class="inp-label">Sobre Nós · Parágrafo 2</label><textarea id="cfg-sobre_texto2" rows="4" class="inp" style="resize:vertical" placeholder="Materiais, qualidade e compromisso com o cliente..."></textarea></div>
             </div>
             <div style="margin-top:18px">
-              <button onclick="saveConfigs(['hero_subtitulo','sobre_texto1','sobre_texto2'])" class="btn-primary">
+              <button id="btn-save-textos" onclick="saveConfigsWithFeedback(this,['hero_titulo','hero_subtitulo','sobre_texto1','sobre_texto2'])" class="btn-primary">
                 <i class="fas fa-floppy-disk"></i> Guardar Textos
               </button>
             </div>
@@ -2290,6 +2310,26 @@ function adminPage() {
       }));
       toast('Configurações guardadas!');
     } catch (e) { toast('Erro ao guardar.', 'err'); }
+  }
+
+  // saveConfigs com spinner no botão
+  async function saveConfigsWithFeedback(btn, keys) {
+    const origHTML = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> A guardar...';
+    try {
+      await Promise.all(keys.map(k => {
+        const el = document.getElementById('cfg-' + k);
+        if (!el) return Promise.resolve();
+        return api('/api/admin/config/' + k, { method: 'PUT', body: JSON.stringify({ valor: el.value }) });
+      }));
+      toast('Alterações guardadas com sucesso!');
+    } catch (e) {
+      toast('Erro ao guardar. Tente novamente.', 'err');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = origHTML;
+    }
   }
 
   async function changePassword() {
