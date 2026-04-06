@@ -1151,6 +1151,13 @@ function homePage() {
 </footer>
 
 <!-- ═══════════════════════════════════════════
+     PORTFOLIO MODAL
+═══════════════════════════════════════════ -->
+<div id="portModal" class="pmodal-backdrop" onclick="if(event.target===this)closePortModal()" role="dialog" aria-modal="true">
+  <div class="pmodal-box" id="portModal-content"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════
      STICKY MOBILE CTA
 ═══════════════════════════════════════════ -->
 <div class="sticky-cta">
@@ -1279,7 +1286,7 @@ function homePage() {
             ? \`<img src="\${imgUrl}" alt="\${safeLabel}" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.7s ease;position:absolute;inset:0" onerror="imgFallback(this,'\${safeLabel}')" loading="lazy">\`
             : \`<div class="img-fallback"><i class="fas fa-image"></i><span>\${safeLabel}</span></div>\`;
         return \`
-          <div class="port-item \${span}" style="height:\${h};position:relative">
+          <div class="port-item \${span}" style="height:\${h};position:relative;cursor:pointer" onclick="openPortModal(\${i})" role="button" aria-label="Ver projeto \${safeLabel}" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openPortModal(\${i})">
             \${media}
             <div class="port-overlay">
               <div>
@@ -1288,7 +1295,7 @@ function homePage() {
                 <p class="font-sans text-xs text-lusa-warm mt-1">\${[item.localizacao, item.ano].filter(Boolean).join(' · ')}</p>
               </div>
             </div>
-            <div class="port-ver">Ver Projeto</div>
+            <div class="port-ver"><i class="fas fa-expand-alt" style="font-size:10px;margin-right:6px"></i>Ver Projeto</div>
           </div>\`;
       }).join('');
 
@@ -1381,6 +1388,11 @@ function homePage() {
       errorEl.classList.remove('hidden');
       errorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
+  });
+
+  // ---- Fechar modal com Escape ----
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePortModal();
   });
 
   // ---- Init ----
